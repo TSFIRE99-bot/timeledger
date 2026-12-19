@@ -59,7 +59,12 @@ tl_explain <- function(ledger, match, alarm = NULL, episode = NULL) {
     if (length(episode) != 1) stop("Give one episode identifier.", call. = FALSE)
     e <- match$episodes[match$episodes$episode_id == episode, ]
     if (!nrow(e)) stop("Unknown episode identifier.", call. = FALSE)
-    memb <- strsplit(e$members[1], "+", fixed = TRUE)[[1]]
+    memb <- if (!is.null(match$member_map)) {
+      names(match$member_map)[match$member_map == episode]
+    } else {
+      # Match objects saved by version 0.1.0 have no member map.
+      strsplit(e$members[1], "+", fixed = TRUE)[[1]]
+    }
     rows <- L[L$ref_episode %in% memb, ]
     rows$episode_detected <- e$detected[match(rows$detector, e$detector)]
     rows$episode_eligible <- e$eligible[match(rows$detector, e$detector)]

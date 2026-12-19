@@ -68,15 +68,21 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
   .stop_on(issues)
   records <- rc$records
 
-  if (is.null(predictions$reason)) predictions$reason <- rep(NA_character_, nrow(predictions))
-  if (is.null(predictions$issued_at)) predictions$issued_at <- rep(NA_real_, nrow(predictions))
+  if (!"reason" %in% names(predictions)) {
+    predictions$reason <- rep(NA_character_, nrow(predictions))
+  }
+  if (!"issued_at" %in% names(predictions)) {
+    predictions$issued_at <- rep(NA_real_, nrow(predictions))
+  }
   ref <- .prepare_stream(reference, "reference", "label", records)
   prd <- .prepare_stream(predictions, "predictions", "response", records,
                          key = "detector",
                          allowed = c("positive", "negative", "abstain"))
   issues <- rbind(issues, ref$issues, prd$issues)
   if (!is.null(observation)) {
-    if (is.null(observation$reason)) observation$reason <- rep(NA_character_, nrow(observation))
+    if (!"reason" %in% names(observation)) {
+      observation$reason <- rep(NA_character_, nrow(observation))
+    }
     obs <- .prepare_stream(observation, "observation", "status", records,
                            allowed = c("available", "unavailable"))
     issues <- rbind(issues, obs$issues)
@@ -110,7 +116,7 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
   led <- do.call(rbind, pieces)
   rownames(led) <- NULL
   notes <- .ledger_notes(led)
-  issues <- rbind(issues, notes)
+  issues <- rbind(issues, notes, .event_label_note(ref$label, event))
   rownames(issues) <- NULL
   structure(led, class = c("tl_ledger", "data.frame"),
             records = records, reference_rows = ref, prediction_rows = prd,
@@ -247,6 +253,18 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
   iss
 }
 
+# With a misspelt event label every event metric is undefined, so say which
+# labels the reference does contain. A recording without events is legitimate,
+# hence a note and not a warning.
+.event_label_note <- function(label, event) {
+  present <- sort(unique(label[!is.na(label)]))
+  if (!length(present) || any(present %in% event)) return(.empty_issues())
+  .issue("note", "reference", NA, NA, "no reference label matches `event`",
+         sprintf("event: %s; labels present: %s",
+                 paste(event, collapse = ", "),
+                 paste(utils::head(present, 10), collapse = ", ")))
+}
+
 #' Check the accounting identities of a ledger
 #'
 #' Verifies that, for every record and detector, the ledger rows are
@@ -262,6 +280,7 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
 #'                    time_unit = "min"))
 #' @export
 tl_check <- function(ledger, tol = 1e-9) {
+  .check_ledger(ledger)
   rec <- attr(ledger, "records")
   g <- split(ledger, list(ledger$record, ledger$detector), drop = TRUE)
   res <- lapply(g, function(x) {
@@ -287,7 +306,9 @@ tl_check <- function(ledger, tol = 1e-9) {
 #'   observation status and response.
 #' @param ... Unused.
 #' @return A data frame of total durations per detector and state
-#'   combination, with the share of the target period.
+#'   combination, with the share of the target period. Missing values in a
+#'   `by` column (for example no `response_reason`) form their own group, so the
+#'   shares of each detector add up to 1.
 #' @examples
 #' fx <- tl_fixture("acceptance")
 #' summary(tl_ledger(fx$records, fx$reference, fx$predictions,
@@ -296,9 +317,16 @@ tl_check <- function(ledger, tol = 1e-9) {
 summary.tl_ledger <- function(object, by = c("reference", "observation",
                                               "response"), ...) {
   x <- as.data.frame(object)
-  f <- stats::as.formula(paste("duration ~", paste(c("detector", by),
-                                                    collapse = " + ")))
-  a <- stats::aggregate(f, data = x, FUN = sum)
+  cols <- c("detector", by)
+  # aggregate() drops groups with missing values, so group on factors in which
+  # NA is a level and look the original values up afterwards.
+  code <- lapply(x[cols], function(v) as.integer(factor(v, exclude = NULL)))
+  key <- do.call(.group_key, unname(code))
+  first <- which(!duplicated(key))
+  a <- x[first, cols, drop = FALSE]
+  a$duration <- as.numeric(tapply(x$duration, key, sum)[key[first]])
+  a <- a[do.call(order, unname(rev(as.list(a[cols])))), ]
+  rownames(a) <- NULL
   tot <- stats::aggregate(duration ~ detector, data = x, FUN = sum)
   a$share <- a$duration / tot$duration[match(a$detector, tot$detector)]
   a[order(a$detector, -a$duration), ]
@@ -332,7 +360,9 @@ as.data.frame.tl_ledger <- function(x, ...) {
   x
 }
 
-# Subsetting keeps the ledger class only when the attributes still apply.
+# Subsetting keeps the ledger class only when the attributes still apply. The
+# record and detector attributes follow the rows that are left, because
+# tl_match() and tl_episodes() look episodes up through them.
 #' @export
 `[.tl_ledger` <- function(x, i, j, drop = FALSE) {
   at <- attributes(x)
@@ -341,6 +371,15 @@ as.data.frame.tl_ledger <- function(x, ...) {
     for (a in c("records", "reference_rows", "prediction_rows",
                 "observation_rows", "detectors", "settings", "issues")) {
       attr(y, a) <- at[[a]]
+    }
+    if (nrow(y)) {
+      attr(y, "detectors") <- intersect(at$detectors, y$detector)
+      ids <- unique(y$record)
+      for (a in c("records", "reference_rows", "prediction_rows",
+                  "observation_rows")) {
+        tab <- at[[a]]
+        attr(y, a) <- tab[tab$record %in% ids, , drop = FALSE]
+      }
     }
     class(y) <- c("tl_ledger", "data.frame")
   }

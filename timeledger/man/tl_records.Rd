@@ -16,7 +16,8 @@ tl_records(record, start = 0, end, subject = record, fs = NA_real_,
 \item{start,end}{Numeric start and end of the target period of each record.}
 \item{subject}{Identifier of the person each record comes from. Records from
   the same subject are resampled together by \code{\link[=tl_bootstrap]{tl_bootstrap()}}. Defaults to
-  \code{record}, which asserts that every record comes from a different person.}
+  \code{record}, which asserts that every record comes from a different person.
+  Missing identifiers are an error.}
 \item{fs}{Optional sampling frequency in Hz, used to check sample indices.}
 \item{n_samples}{Optional number of samples in the source signal or
   annotation timeline, used to check sample indices.}

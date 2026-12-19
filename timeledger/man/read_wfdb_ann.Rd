@@ -17,7 +17,8 @@ write_wfdb_ann(path, ann)
 \item{path}{File path.}
 \item{fs}{Optional sampling frequency; adds a \code{time} column in seconds.}
 \item{ann}{A data frame with \code{sample} and \code{type} (or \code{symbol}), and
-  optionally \code{aux}, \code{subtype}, \code{chan}, \code{num}.}
+  optionally \code{aux}, \code{subtype}, \code{chan}, \code{num}. Unknown symbols and \code{aux}
+  strings longer than 255 bytes are errors.}
 }
 \value{
 \code{read_wfdb_ann()}: a data frame with \code{sample}, \code{type} (numeric

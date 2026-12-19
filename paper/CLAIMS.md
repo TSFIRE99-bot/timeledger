@@ -13,7 +13,7 @@ says whether the evidence was produced and checked in this repository.
 | 5 | No located tool combines per-system answered time, abstention reasons, matching and paired comparison (Existing software) | `audit/PRIOR_ART.md` (searches listed; failure to locate is not proof of absence) | audit, falsifiable |
 | 6 | Ledger never expands to samples; validation catches the listed input errors | `R/ledger.R`, `R/validate.R`; `test_validation.R`, `test_edge_cases.R` | passing |
 | 7 | One-to-one matching is exact | DP in `R/match.R`; exhaustive search in `test_bruteforce.R` (300 random timelines, 0 mismatches) | passing |
-| 8 | 204 test expectations | `results/tests_summary.csv` | generated |
+| 8 | 259 test expectations | `results/tests_summary.csv` | generated |
 | 9 | Data: 25 AFDB records (254 h), 84 LTAFDB records (1961 h); two AFDB records without signals or length | `results/*/inclusion.csv`; `data-raw/MANIFEST.csv` (SHA-256 of every file) | generated |
 | 10 | Detector thresholds are those of Dash et al. (2009), Table 1, selected on AFDB | paper PDF, Table 1 (retrieved 2026-11-20); `analysis/common.R` | checked against source |
 | 11 | Analysis plan committed before any detector run; one logged correction; LTAFDB after AFDB with no setting changes | git history: plan commit 2b30505 precedes runner and results commits; change log in `analysis/ANALYSIS_PLAN.md` | verifiable in git |
@@ -32,6 +32,7 @@ says whether the evidence was produced and checked in this repository.
 | 24 | Runtime: 30-day record 2.6 s; 400k rows 4.2 s; 1,205,762 LTAFDB ledger rows; machine | `results/benchmarks/scaling.csv`, `machine.txt`, `results/ltafdb/session.txt` | generated |
 | 25 | Package depends only on base R; R CMD check status OK without vignettes and manual | `timeledger/DESCRIPTION`; GitHub Actions R-CMD-check workflow (`--as-cran`, vignettes and manual) on 4 configurations | CI |
 | 26 | Vignette code runs | vignettes rebuilt in `R CMD check` on CI | CI |
-| 27 | Not on CRAN; no outside users | statement of fact | true at time of writing |
+| 27 | On CRAN since 2026-12-14 (0.1.0); the author knows of no outside user | https://cran.r-project.org/package=timeledger; statement of fact for users | true on 2026-12-19; recheck before submission |
 | 28 | ivs interval intersection reproduces the ledger's true-positive time exactly | `results/comparators/r_toolkits.csv` | executed (CI) |
 | 29 | Article renders to 9 pages and passes the rjtools structural checks | render-article workflow log and artifact | CI |
+| 30 | Defects in 0.1.0 do not affect the reported numbers (Limitations) | AFDB, LTAFDB, outage and Apnea-ECG analyses rerun on 2026-12-19 with the corrected code; every CSV in `results/afdb`, `results/ltafdb`, `results/simulation` and `results/apnea` was equal (tolerance 1e-12) except `response_reasons.csv`, which the article does not use and which 0.1.0 wrote without its missing-reason rows | executed |

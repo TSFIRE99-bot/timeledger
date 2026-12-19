@@ -12,6 +12,7 @@ Continuous Event Detectors in R".
 | `benchmarks/` | Scaling benchmarks |
 | `audit/` | Prior-art audit and the primary sources that were read |
 | `results/` | Every saved result behind a number in the article |
+| `exercise/` | A 45-minute exercise for people who have not used the package |
 | `paper/` | Article (rjtools R Markdown), bibliography, figures, claim-to-evidence table, letter, drafts |
 | `data-raw/` | PhysioNet download script and SHA-256 manifest (data are not redistributed) |
 | `tools/` | Rd generator, vignette-code runner, inline renderer, test summary |

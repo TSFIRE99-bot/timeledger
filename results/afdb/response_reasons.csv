@@ -1,8 +1,12 @@
 "detector","response","response_reason","duration","share"
+"A_answer","negative",NA,476773.412,0.52083286396043
+"A_answer","positive",NA,417202.916,0.455757355850461
 "A_answer","no_input","beat annotation stream ended",18861.984,0.0206050524199445
 "A_answer","abstain","warm-up (fewer than 128 RR intervals)",2545.524,0.0027807602559851
 "A_answer","no_input","beat annotation stream not started",16.756,1.83044508122046e-05
 "A_answer","abstain","no recent beats",5.18400000000111,5.66306236634573e-06
+"B_quality","negative",NA,474968.004,0.518860615098413
+"B_quality","positive",NA,415063.004,0.453419690897821
 "B_quality","no_input","beat annotation stream ended",18881.984,0.0206269006543826
 "B_quality","abstain","implausible RR intervals",3925.32000000001,0.00428806558021981
 "B_quality","abstain","warm-up (fewer than 128 RR intervals)",2545.524,0.0027807602559851

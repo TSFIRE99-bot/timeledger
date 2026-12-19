@@ -1,0 +1,31 @@
+name: Feedback from using timeledger
+description: What you tried, where you got stuck, or what is missing
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: tried
+    attributes:
+      label: What were you trying to do?
+      description: The kind of detector or recording, and the question you had.
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck, or what confused you?
+      description: The function or help page, the error message, and what you expected.
+  - type: textarea
+    id: change
+    attributes:
+      label: What would you change?
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Output of packageVersion("timeledger")
+  - type: checkboxes
+    id: mention
+    attributes:
+      label: May this be mentioned?
+      options:
+        - label: The author may describe this use in the package article (without my name unless I say so here).

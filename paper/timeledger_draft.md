@@ -214,7 +214,7 @@ annotation format in base R, `wfdb_rhythm_intervals()` turns rhythm annotations
 into reference intervals and labels time before the first rhythm annotation as
 `"(unlabelled)"`, and `wfdb_epicmp_af()` reproduces the `epicmp` AF statistics
 for the conventions documented in its help page. The tests (tinytest,
-@vanderloo2021) contain 229 expectations, including the 100-minute
+@vanderloo2021) contain 259 expectations, including the 100-minute
 example above, a fixture in which predicted and true burden are equal while no
 AF minute overlaps, and a comparison against an independently written
 brute-force implementation that expands random integer timelines to one cell
@@ -493,9 +493,15 @@ cells per stream and day.
 
 # Limitations
 
-timeledger is new. It is not yet on CRAN, it has not been used by anyone
-other than its author, and the independent-user exercise in the repository has
-not been run. The detector in the application is a published rule implemented
+timeledger is new. Version 0.1.0 has been on CRAN since 14 December
+2026, and the author knows of no outside user so far; the independent-user
+exercise in the repository has not been run. Testing after that release turned
+up defects in 0.1.0 that could change a result without a warning, for example
+when a ledger was cut down to one detector or when a record name contained a
+plus sign. The development version corrects them, and the package's NEWS file
+lists each one. None affects this article: rerunning the AFDB, LTAFDB,
+simulated-outage and Apnea-ECG analyses with the corrected code reproduced every
+reported number. The detector in the application is a published rule implemented
 without its ectopic-beat filter, applied to unaudited beat annotations, and its
 thresholds were derived on AFDB; its performance is not a claim of this work.
 Treating the databases' records as independent subjects relies on their
@@ -505,10 +511,10 @@ annotations stop; abstention reasons are those of the detector. The
 does not establish compliance with ANSI/AAMI EC38. Nothing here supports claims
 about clinical safety, device performance in deployment or patient outcomes.
 
-The package check (including vignettes and the PDF manual), the comparison
-with harbinger, yardstick and ivs, and this
-article are built by continuous integration on Linux, macOS and Windows, so the
-results do not depend on one machine.
+Continuous integration runs the package check, including vignettes and the PDF
+manual, on Linux, macOS and Windows. It also runs the comparison with
+harbinger, yardstick and ivs and renders this article on
+Linux.
 
 # Summary
 

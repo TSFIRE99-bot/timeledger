@@ -21,8 +21,9 @@ wfdb_rhythm_intervals(ann, record, fs, end_sample, start_sample = 0,
 \item{before_first}{Label for time before the first rhythm annotation.}
 }
 \details{
-Time before the first rhythm annotation has no stated rhythm. By default
-it is labelled \code{"(unlabelled)"}, which \code{\link[=tl_ledger]{tl_ledger()}} treats as unknown
+When \code{start_sample} is later than the first rhythm annotation, the period
+starts with the label in force at that sample. Time before the first rhythm
+annotation of the file has no stated rhythm. By default it is labelled \code{"(unlabelled)"}, which \code{\link[=tl_ledger]{tl_ledger()}} treats as unknown
 when passed in \code{unknown}; set \code{before_first} to a rhythm label to adopt
 another convention explicitly.
 }

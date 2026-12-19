@@ -1,27 +1,24 @@
 ## Submission
 
-This is a new submission.
+This is an update of timeledger from 0.1.0 (on CRAN since 2026-12-14) to 0.1.1.
+
+It fixes defects that could change results without a warning; see NEWS.md. It
+also applies the request made when 0.1.0 was accepted: the reference in the
+Description field is now written as authors (year) <https:...>.
 
 ## Test environments
 
 * GitHub Actions: ubuntu-latest (R release and R devel), windows-latest (R
   release), macos-latest (R release), `R CMD check --as-cran` with vignettes
   and the PDF manual.
-* Local: Windows 11, R 4.6.2.
-* win-builder (R Under development, 2026-11-17 r90926 ucrt): 1 NOTE
-  (New submission).
+* Local: Windows 11, R 4.6.2 (package tests).
+* win-builder (R devel): [run on the release tarball and fill in before
+  submitting]
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+[Fill in from the checks of the release tarball before submitting.]
 
-* New submission.
+## Reverse dependencies
 
-## Notes for CRAN
-
-* The package depends only on base R (graphics, stats, utils).
-* `inst/extdata` contains three small annotation files (about 90 kB) of one
-  record of the MIT-BIH Atrial Fibrillation Database, redistributed under the
-  Open Data Commons Attribution License v1.0; provenance is documented in
-  `data-raw/README.md`.
-* All examples run in well under 5 seconds; the tests run in about 10 seconds.
+[Check the CRAN page on the day of submission.]

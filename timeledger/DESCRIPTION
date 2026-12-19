@@ -1,7 +1,7 @@
 Package: timeledger
 Type: Package
 Title: Auditable Time Accounting for Evaluating Continuous Event Detectors
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: person("Tejas", "Menneni", role = c("aut", "cre", "cph"),
     email = "estupidio89@gmail.com")
 Description: Evaluates detectors of events in long continuous recordings,
@@ -19,8 +19,8 @@ Description: Evaluates detectors of events in long continuous recordings,
     on own, shared and full time, a subject-level cluster bootstrap, a
     base-R reader and writer for 'WFDB' annotation files, and a
     compatibility mode that reproduces the atrial fibrillation statistics of
-    the 'WFDB' program 'epicmp' (Moody 2020,
-    <https://physionet.org/content/wfdb/10.7.0/>).
+    the 'WFDB' program 'epicmp', documented in Moody (2020)
+    <https://physionet.org/content/wfdb/10.7.0/>.
 License: GPL (>= 3)
 Encoding: UTF-8
 Depends: R (>= 4.1.0)

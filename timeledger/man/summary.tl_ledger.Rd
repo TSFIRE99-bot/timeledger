@@ -17,7 +17,9 @@ Duration totals for every state in a ledger
 }
 \value{
 A data frame of total durations per detector and state
-  combination, with the share of the target period.
+  combination, with the share of the target period. Missing values in a
+  \code{by} column (for example no \code{response_reason}) form their own group, so the
+  shares of each detector add up to 1.
 }
 \examples{
 fx <- tl_fixture("acceptance")

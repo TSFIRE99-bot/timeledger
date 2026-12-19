@@ -3,9 +3,11 @@
 \alias{tl_validate}
 \title{Validate evaluation inputs without building a ledger}
 \description{
-Runs every check that \code{\link[=tl_ledger]{tl_ledger()}} runs and returns the issues found.
+Runs the input checks of \code{\link[=tl_ledger]{tl_ledger()}} and returns the issues found.
 Errors stop \code{\link[=tl_ledger]{tl_ledger()}}; warnings and notes are kept as the \code{issues}
-attribute of the ledger.
+attribute of the ledger. \code{\link[=tl_ledger]{tl_ledger()}} adds two checks that need its other
+arguments: event labels that never occur in the reference, and answers given
+while input was declared unavailable.
 }
 \usage{
 tl_validate(records, reference, predictions, observation = NULL)

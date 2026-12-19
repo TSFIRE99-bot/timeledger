@@ -21,7 +21,7 @@ tl_split <- function(ledger, at) {
                       stringsAsFactors = FALSE)
   }
   .require_cols(at, c("record", "time"), "at")
-  L <- ledger
+  L <- as.data.frame(ledger)
   for (i in seq_len(nrow(at))) {
     hit <- which(L$record == at$record[i] & L$start < at$time[i] &
                    L$end > at$time[i])
@@ -173,6 +173,10 @@ tl_bootstrap <- function(contributions, metrics, B = 2000, conf = 0.95,
                          summary = c("pooled", "record_mean"), seed = NULL) {
   summary <- match.arg(summary)
   cb <- contributions
+  if (anyNA(cb$subject)) {
+    stop("`contributions` has rows without a subject; they cannot be resampled.",
+         call. = FALSE)
+  }
   tu <- attr(cb, "time_unit")
   if (is.null(tu)) tu <- "s"
   cb$unmatched <- if (!is.null(cb$alarms_false)) cb$alarms_false + cb$alarms_redundant else NA

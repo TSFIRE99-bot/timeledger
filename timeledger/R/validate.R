@@ -9,6 +9,7 @@
 #' @param subject Identifier of the person each record comes from. Records from
 #'   the same subject are resampled together by [tl_bootstrap()]. Defaults to
 #'   `record`, which asserts that every record comes from a different person.
+#'   Missing identifiers are an error.
 #' @param fs Optional sampling frequency in Hz, used to check sample indices.
 #' @param n_samples Optional number of samples in the source signal or
 #'   annotation timeline, used to check sample indices.
@@ -54,6 +55,11 @@ tl_records <- function(record, start = 0, end, subject = record,
   if (length(rev)) {
     iss <- rbind(iss, .issue("error", "records", records$record[rev], rev,
                              "target period has end <= start"))
+  }
+  nosub <- which(is.na(records$subject))
+  if (length(nosub)) {
+    iss <- rbind(iss, .issue("error", "records", records$record[nosub], nosub,
+                             "missing subject identifier"))
   }
   fsbad <- which(!is.na(records$fs) & records$fs <= 0)
   if (length(fsbad)) {
@@ -233,9 +239,11 @@ tl_records <- function(record, start = 0, end, subject = record,
 
 #' Validate evaluation inputs without building a ledger
 #'
-#' Runs every check that [tl_ledger()] runs and returns the issues found.
+#' Runs the input checks of [tl_ledger()] and returns the issues found.
 #' Errors stop [tl_ledger()]; warnings and notes are kept as the `issues`
-#' attribute of the ledger.
+#' attribute of the ledger. [tl_ledger()] adds two checks that need its other
+#' arguments: event labels that never occur in the reference, and answers given
+#' while input was declared unavailable.
 #'
 #' @inheritParams tl_ledger
 #' @return A data frame of issues with columns `severity` (`"error"`,

@@ -54,7 +54,8 @@
 #' @param episode_merge_gap,alarm_merge_gap,alarm_min_duration Passed to
 #'   [tl_episodes()] and [tl_alarms()].
 #' @return An object of class `tl_match`: a list with `episodes` (one row per
-#'   episode and detector), `alarms`, `pairs` and `settings`.
+#'   episode and detector), `alarms`, `pairs`, `settings` and `member_map`
+#'   (which merged episode each original episode belongs to).
 #' @examples
 #' fx <- tl_fixture("acceptance")
 #' led <- tl_ledger(fx$records, fx$reference, fx$predictions,
@@ -68,7 +69,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
                      min_episode_time = 0, learning_period = 0,
                      episode_merge_gap = 0, alarm_merge_gap = 0,
                      alarm_min_duration = 0) {
-  stopifnot(inherits(ledger, "tl_ledger"))
+  .check_ledger(ledger)
   policy <- match.arg(policy)
   scope <- match.arg(scope)
   rec <- attr(ledger, "records")
@@ -83,8 +84,8 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
   L <- as.data.frame(ledger)
   L$alarm_id <- ar$row_alarm
   # Map original episode ids to (possibly merged) episode ids.
-  memb <- strsplit(eps$members, "+", fixed = TRUE)
-  map <- stats::setNames(rep(eps$episode_id, lengths(memb)), unlist(memb))
+  map <- attr(eps, "member_map")
+  attr(eps, "member_map") <- NULL
   L$episode_id <- unname(map[L$ref_episode])
   L$episode_id[L$reference != "event"] <- NA_character_
   # Learning period: drop the first `learning_period` of each record.
@@ -138,7 +139,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
                         first$overlap[match(e$episode_id, first$episode_id)])
     e$n_alarms <- as.integer(table(factor(elig_pr$episode_id,
                                           levels = e$episode_id)))
-    lat <- .latency(e, a, Ld)
+    lat <- .latency(e, a, Ld, map)
     e$latency <- lat$latency
     e$latency_status <- lat$status
     ep_rows[[d]] <- e
@@ -174,7 +175,8 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
                                  episode_merge_gap = episode_merge_gap,
                                  alarm_merge_gap = alarm_merge_gap,
                                  alarm_min_duration = alarm_min_duration,
-                                 time_unit = attr(ledger, "settings")$time_unit)),
+                                 time_unit = attr(ledger, "settings")$time_unit),
+                 member_map = map),
             class = "tl_match")
 }
 
@@ -231,7 +233,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
   out
 }
 
-.latency <- function(e, a, Ld) {
+.latency <- function(e, a, Ld, map) {
   n <- nrow(e)
   lat <- rep(NA_real_, n)
   st <- rep(NA_character_, n)
@@ -241,6 +243,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
   pos_rows <- Ld[Ld$reference == "event" & Ld$response == "positive" &
                    !is.na(Ld$ref_episode), ]
   pos_rows <- pos_rows[order(pos_rows$start), ]
+  members <- if (length(map)) split(names(map), map) else list()
   by_ep <- split(seq_len(nrow(pos_rows)), pos_rows$ref_episode)
   for (i in seq_len(n)) {
     if (!isTRUE(e$detected[i])) {
@@ -256,7 +259,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
       next
     }
     # First positive row of the matched alarm inside the episode.
-    memb <- strsplit(e$members[i], "+", fixed = TRUE)[[1]]
+    memb <- members[[e$episode_id[i]]]
     pr <- pos_rows[unlist(by_ep[memb], use.names = FALSE), , drop = FALSE]
     pr <- pr[pr$alarm_id %in% e$alarm_id[i], , drop = FALSE]
     pr <- pr[order(pr$start), , drop = FALSE]

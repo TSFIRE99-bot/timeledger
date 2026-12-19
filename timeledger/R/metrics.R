@@ -28,7 +28,7 @@
 #' tl_contributions(led, tl_match(led))
 #' @export
 tl_contributions <- function(ledger, match = NULL) {
-  stopifnot(inherits(ledger, "tl_ledger"))
+  .check_ledger(ledger)
   L <- as.data.frame(ledger)
   rec <- attr(ledger, "records")
   known <- L$reference != "unknown"

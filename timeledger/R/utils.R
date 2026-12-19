@@ -57,5 +57,20 @@
   do.call(paste, c(list(...), sep = "\r"))
 }
 
+# A ledger is scored together with the record table and detector names stored
+# in its attributes. rbind() keeps only the first ledger's attributes, so rows
+# from another ledger would be dropped from the episode counts.
+.check_ledger <- function(ledger) {
+  stopifnot(inherits(ledger, "tl_ledger"))
+  stray <- !all(unique(ledger$record) %in% attr(ledger, "records")$record) ||
+    !all(unique(ledger$detector) %in% attr(ledger, "detectors"))
+  if (stray) {
+    stop("The ledger has rows for records or detectors it was not built with. ",
+         "To combine data, bind the input tables and make one call to tl_ledger().",
+         call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
 # Run identifiers: a new run starts whenever `new` is TRUE.
 .run_id <- function(new) cumsum(new)

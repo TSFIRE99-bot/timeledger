@@ -23,7 +23,7 @@
 #'                       time_unit = "min"))
 #' @export
 tl_episodes <- function(ledger, merge_gap = 0) {
-  stopifnot(inherits(ledger, "tl_ledger"))
+  .check_ledger(ledger)
   ref <- attr(ledger, "reference_rows")
   rec <- attr(ledger, "records")
   d1 <- attr(ledger, "detectors")[1]
@@ -35,7 +35,10 @@ tl_episodes <- function(ledger, merge_gap = 0) {
                       event_time = numeric(), n_fragments = integer(),
                       onset_status = character(), offset_status = character(),
                       members = character(), stringsAsFactors = FALSE)
-  if (!nrow(L)) return(empty)
+  if (!nrow(L)) {
+    attr(empty, "member_map") <- character()
+    return(empty)
+  }
   ev <- ref[!is.na(ref$episode), ]
   sp <- stats::aggregate(cbind(start, end) ~ episode + record, data = ev,
                          FUN = function(z) z[1])
@@ -88,6 +91,14 @@ tl_episodes <- function(ledger, merge_gap = 0) {
                     offset_status = sp$offset_status,
                     members = sp$members, stringsAsFactors = FALSE)
   rownames(out) <- NULL
+  # Original identifier -> merged identifier. `members` is for reading only:
+  # identifiers may themselves contain "+".
+  attr(out, "member_map") <- if (is.null(sp$member_ids)) {
+    stats::setNames(out$episode_id, out$episode_id)
+  } else {
+    stats::setNames(rep(out$episode_id, lengths(sp$member_ids)),
+                    unlist(sp$member_ids))
+  }
   out
 }
 
@@ -107,7 +118,8 @@ tl_episodes <- function(ledger, merge_gap = 0) {
     if (!(same && gap_len <= gap && known_gap)) g <- g + 1L
     grp[i] <- g
   }
-  out <- do.call(rbind, lapply(split(sp, grp), function(x) {
+  groups <- split(sp, grp)
+  out <- do.call(rbind, lapply(groups, function(x) {
     data.frame(episode = x$episode[1], record = x$record[1],
                start = min(x$start), end = max(x$end),
                n_fragments = sum(x$n_fragments),
@@ -117,6 +129,7 @@ tl_episodes <- function(ledger, merge_gap = 0) {
                members = paste(x$members, collapse = "+"),
                stringsAsFactors = FALSE)
   }))
+  out$member_ids <- lapply(groups, `[[`, "members")
   out
 }
 

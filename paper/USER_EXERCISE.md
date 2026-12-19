@@ -1,44 +1,52 @@
 # Independent-user exercise (not yet run)
 
-Status: prepared, not run. No outside person has used the package. Results of
-this exercise must be recorded separately from internal testing, and only
-after it has actually been run.
+Status: prepared, not run. Record the results separately from internal
+testing, and only after a session has taken place.
+
+The participant follows `exercise/README.md`. This page is for the person
+running the session.
 
 ## Participant
 
 An R user who has not seen the package or this repository, ideally someone who
 evaluates detectors or classifiers in their own work. Note how many years they
-have used R and in what field, but leave out their name unless they say you
-may use it.
+have used R and in what field. Leave out their name unless they say you may
+use it.
 
-## Materials
+Ask before the session whether you may report what happens in an article.
 
-* The installed package (`R CMD INSTALL timeledger_0.1.0.tar.gz`).
-* The package help pages and the two vignettes, nothing else.
-* LTAFDB record 122: `rawdata/ltafdb/122.hea`, `122.atr`, `122.qrs`.
-* The two policies' predictions for that record, extracted with
-  `analysis/common.R` and saved as `exercise/predictions_122.csv`, without
-  being told which policy abstains more.
+## During the session
 
-## Tasks (give them in this order, one at a time)
+Give the five tasks in order. Do not help for the first ten minutes of a task.
+If you do help, write down what you said.
 
-1. Build a ledger for record 122 with both policies and check that it adds up.
-2. Compare the two policies. Which is better, and by what measure?
-3. Explain in one or two sentences why their full-period AF capture differs
-   while their answered-time sensitivity does not.
-4. Pick any false alarm of Policy B and show the exact time intervals behind it.
-5. Find out how much AF time the shared-time comparison leaves out.
+For each task, record:
 
-## What to record
+* the time taken, and whether it was completed without help;
+* each point where they got stuck, the help page or error message on screen at
+  that moment, and what they tried;
+* any result they misread, such as taking answered-time sensitivity for
+  full-period sensitivity;
+* what they would change, in their own words.
 
-* Time to complete each task, and whether it was completed without help.
-* Every point where they got stuck, the help page or error message they were
-  reading at that moment, and what they tried.
-* Any result they misread (for example, reading answered-time sensitivity as
-  full-period sensitivity).
-* Their own words on what they would change.
+## Expected answers
+
+Computed with timeledger 0.1.0 from CRAN and the files in `exercise/`, using
+`event = "(AFIB"` and `unknown = "(unlabelled)"`.
+
+1. Both ledgers cover 86,400 s and `tl_check()` reports `ok` for both.
+2. There is no single answer. On answered time the sensitivities are close
+   (A 0.998, B 0.992). Over the full period A captures 0.997 of AF time and B
+   0.026. B answers 5.5% of the time with a known reference, A 97.4%. A has
+   fewer false alarms per answered hour (3.7 against 18.2) and more per known
+   hour (3.6 against 1.0).
+3. B abstained during 509 minutes of AF. Abstained time is left out of
+   answered-time sensitivity and counts as not captured in the full period.
+4. B has 24 false alarms. The first, `122:B:a001`, is the interval from
+   3777.602 s to 3794.922 s, where the reference rhythm is `(N`.
+5. 30,557 s of AF, about 509 minutes, together with 14 eligible episodes.
 
 ## After the session
 
-Write each sticking point as an issue in the tracker, change the package or
-documentation, and note in NEWS.md which changes came from user feedback.
+Open one issue per sticking point, change the package or its documentation,
+and say in NEWS.md which changes came from user feedback.

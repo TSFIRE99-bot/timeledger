@@ -132,15 +132,24 @@ read_wfdb_ann <- function(path, fs = NULL) {
 
 #' @rdname read_wfdb_ann
 #' @param ann A data frame with `sample` and `type` (or `symbol`), and
-#'   optionally `aux`, `subtype`, `chan`, `num`.
+#'   optionally `aux`, `subtype`, `chan`, `num`. Unknown symbols and `aux`
+#'   strings longer than 255 bytes are errors.
 #' @export
 write_wfdb_ann <- function(path, ann) {
   if (is.null(ann$type)) ann$type <- match(ann$symbol, .wfdb_codes)
+  if (anyNA(ann$type)) {
+    stop(sprintf("Not a WFDB annotation symbol or type: %s.",
+                 paste(unique(ann$symbol[is.na(ann$type)]), collapse = ", ")),
+         call. = FALSE)
+  }
   if (is.null(ann$aux)) ann$aux <- ""
   if (is.null(ann$subtype)) ann$subtype <- 0L
   if (is.null(ann$chan)) ann$chan <- 0L
   if (is.null(ann$num)) ann$num <- 0L
   ann$aux[is.na(ann$aux)] <- ""
+  if (any(nchar(ann$aux, type = "bytes") > 255)) {
+    stop("`aux` strings can hold at most 255 bytes.", call. = FALSE)
+  }
   ann <- ann[order(ann$sample), ]
   words <- vector("list", nrow(ann))
   prev <- 0
@@ -189,8 +198,9 @@ write_wfdb_ann <- function(path, ann) {
 #' `"(AFIB"`) into half-open reference intervals. Each label holds until the
 #' next rhythm annotation, and the last one holds until `end_sample`.
 #'
-#' Time before the first rhythm annotation has no stated rhythm. By default
-#' it is labelled `"(unlabelled)"`, which [tl_ledger()] treats as unknown
+#' When `start_sample` is later than the first rhythm annotation, the period
+#' starts with the label in force at that sample. Time before the first rhythm
+#' annotation of the file has no stated rhythm. By default it is labelled `"(unlabelled)"`, which [tl_ledger()] treats as unknown
 #' when passed in `unknown`; set `before_first` to a rhythm label to adopt
 #' another convention explicitly.
 #'
@@ -217,8 +227,10 @@ wfdb_rhythm_intervals <- function(ann, record, fs, end_sample,
          call. = FALSE)
   }
   rh <- ann[ann$symbol == "+" & grepl("^\\(", ann$aux), ]
-  rh <- rh[rh$sample >= start_sample & rh$sample < end_sample, ]
   rh <- rh[order(rh$sample), ]
+  before <- rh$aux[rh$sample < start_sample]
+  if (length(before)) before_first <- before[length(before)]
+  rh <- rh[rh$sample >= start_sample & rh$sample < end_sample, ]
   s <- rh$sample
   lab <- rh$aux
   if (!length(s) || s[1] > start_sample) {

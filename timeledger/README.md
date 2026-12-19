@@ -65,8 +65,12 @@ remotes::install_github("TSFIRE99-bot/timeledger", subdir = "timeledger")
 
 ## Status
 
-Version 0.1.0 is a first release. It has not yet been used by anyone other
-than its author. Bug reports and use cases are welcome via the issue tracker.
+Version 0.1.0 is on CRAN. The development version fixes several defects in it;
+see [NEWS](https://github.com/TSFIRE99-bot/timeledger/blob/master/timeledger/NEWS.md).
+The author knows of no outside users yet. If you try the package, please
+[say how it went](https://github.com/TSFIRE99-bot/timeledger/issues/new/choose).
+A 45-minute [exercise on one real recording](https://github.com/TSFIRE99-bot/timeledger/tree/master/exercise)
+is a good place to start.
 
 ## Data
 

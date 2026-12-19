@@ -58,7 +58,8 @@ Otherwise \code{latency} is \code{NA} and \code{latency_status} says why.
 }
 \value{
 An object of class \code{tl_match}: a list with \code{episodes} (one row per
-  episode and detector), \code{alarms}, \code{pairs} and \code{settings}.
+  episode and detector), \code{alarms}, \code{pairs}, \code{settings} and \code{member_map}
+  (which merged episode each original episode belongs to).
 }
 \examples{
 fx <- tl_fixture("acceptance")

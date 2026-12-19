@@ -23,16 +23,18 @@ answer. In R, harbinger quietly scores missing detections as "no event", and
 yardstick quietly drops them. On the Long Term AF Database the two choices lead to
 different conclusions about the same pair of detector policies. timeledger
 gives that time its own labels and prints each metric next to its denominator.
-Any number can be traced back to the intervals that produced it. Its atrial fibrillation statistics agree with the WFDB reference program
-epicmp on all 109 records of two PhysioNet databases.
+Any number can be traced back to the intervals that produced it. Its atrial
+fibrillation statistics agree with the WFDB reference program epicmp on all 109
+records of two PhysioNet databases.
 
-The package depends only on base R, includes 204 numerical test expectations
+The package depends only on base R, includes 259 test expectations
 and two vignettes, and every number in the article is computed from saved
 results in a public reproduction repository.
 
-[Before submission: the package must be on CRAN, and this paragraph should
-report the CRAN release date, release history and any outside use. Do not
-submit while those facts are missing.]
+timeledger has been on CRAN since 14 December 2026 (version 0.1.0).
+[Before submission, add the date and main changes of version 0.1.1 and of any
+later release, and describe outside use that has taken place. Do not submit
+while these facts are missing.]
 
 \bigskip
 \bigskip
