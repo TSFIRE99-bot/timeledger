@@ -41,8 +41,10 @@ wfdb_rhythm_intervals(ann, record, fs, end_sample, start_sample = 0,
 
 ## Details
 
-Time before the first rhythm annotation has no stated rhythm. By default
-it is labelled `"(unlabelled)"`, which
+When `start_sample` is later than the first rhythm annotation, the
+period starts with the label in force at that sample. Time before the
+first rhythm annotation of the file has no stated rhythm. By default it
+is labelled `"(unlabelled)"`, which
 [`tl_ledger()`](https://tsfire99-bot.github.io/timeledger/reference/tl_ledger.md)
 treats as unknown when passed in `unknown`; set `before_first` to a
 rhythm label to adopt another convention explicitly.

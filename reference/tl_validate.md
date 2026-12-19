@@ -1,10 +1,14 @@
 # Validate evaluation inputs without building a ledger
 
-Runs every check that
+Runs the input checks of
 [`tl_ledger()`](https://tsfire99-bot.github.io/timeledger/reference/tl_ledger.md)
-runs and returns the issues found. Errors stop
+and returns the issues found. Errors stop
 [`tl_ledger()`](https://tsfire99-bot.github.io/timeledger/reference/tl_ledger.md);
 warnings and notes are kept as the `issues` attribute of the ledger.
+[`tl_ledger()`](https://tsfire99-bot.github.io/timeledger/reference/tl_ledger.md)
+adds two checks that need its other arguments: event labels that never
+occur in the reference, and answers given while input was declared
+unavailable.
 
 ## Usage
 

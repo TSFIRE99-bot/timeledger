@@ -25,7 +25,8 @@ write_wfdb_ann(path, ann)
 - ann:
 
   A data frame with `sample` and `type` (or `symbol`), and optionally
-  `aux`, `subtype`, `chan`, `num`.
+  `aux`, `subtype`, `chan`, `num`. Unknown symbols and `aux` strings
+  longer than 255 bytes are errors.
 
 ## Value
 

@@ -28,7 +28,7 @@ tl_records(record, start = 0, end, subject = record, fs = NA_real_,
   subject are resampled together by
   [`tl_bootstrap()`](https://tsfire99-bot.github.io/timeledger/reference/tl_bootstrap.md).
   Defaults to `record`, which asserts that every record comes from a
-  different person.
+  different person. Missing identifiers are an error.
 
 - fs:
 

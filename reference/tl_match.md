@@ -97,7 +97,8 @@ latency is not defined and `latency_status` is
 ## Value
 
 An object of class `tl_match`: a list with `episodes` (one row per
-episode and detector), `alarms`, `pairs` and `settings`.
+episode and detector), `alarms`, `pairs`, `settings` and `member_map`
+(which merged episode each original episode belongs to).
 
 ## Examples
 

@@ -11,7 +11,7 @@ next rhythm annotation, and the last one holds until end_sample."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,8 +80,9 @@ next rhythm annotation, and the last one holds until <code>end_sample</code>.</p
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Time before the first rhythm annotation has no stated rhythm. By default
-it is labelled <code>"(unlabelled)"</code>, which <code><a href="tl_ledger.html">tl_ledger()</a></code> treats as unknown
+    <p>When <code>start_sample</code> is later than the first rhythm annotation, the period
+starts with the label in force at that sample. Time before the first rhythm
+annotation of the file has no stated rhythm. By default it is labelled <code>"(unlabelled)"</code>, which <code><a href="tl_ledger.html">tl_ledger()</a></code> treats as unknown
 when passed in <code>unknown</code>; set <code>before_first</code> to a rhythm label to adopt
 another convention explicitly.</p>
     </div>

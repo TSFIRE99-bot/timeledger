@@ -11,7 +11,7 @@ as the interval tables, and intervals are half-open, [start, end)."></head><body
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,8 @@ as the interval tables, and intervals are half-open, <code>[start, end)</code>.<
 <dt id="arg-subject">subject<a class="anchor" aria-label="anchor" href="#arg-subject"></a></dt>
 <dd><p>Identifier of the person each record comes from. Records from
   the same subject are resampled together by <code><a href="tl_bootstrap.html">tl_bootstrap()</a></code>. Defaults to
-  <code>record</code>, which asserts that every record comes from a different person.</p></dd>
+  <code>record</code>, which asserts that every record comes from a different person.
+  Missing identifiers are an error.</p></dd>
 
 <dt id="arg-fs">fs<a class="anchor" aria-label="anchor" href="#arg-fs"></a></dt>
 <dd><p>Optional sampling frequency in Hz, used to check sample indices.</p></dd>

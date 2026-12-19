@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,10 +38,27 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="timeledger-development-version">timeledger (development version)<a class="anchor" aria-label="anchor" href="#timeledger-development-version"></a></h2>
+<p>These defects were found by the author while testing 0.1.0 after its release. The first four could change a result without any warning.</p>
+<ul><li>Keeping only some detectors of a ledger, as in <code>led[led$detector == "B", ]</code>, no longer makes <code><a href="../reference/tl_match.html">tl_match()</a></code> and <code><a href="../reference/tl_metrics.html">tl_metrics()</a></code> report that there are no eligible episodes. The record and detector information of a ledger now follows the rows that are kept.</li>
+<li>Record and episode identifiers that contain <code>+</code> are matched correctly. Their episodes were previously treated as ineligible. <code><a href="../reference/tl_match.html">tl_match()</a></code> results have a new element, <code>member_map</code>, that links merged episodes to the original ones.</li>
+<li>
+<code><a href="../reference/wfdb_rhythm_intervals.html">wfdb_rhythm_intervals()</a></code> with a <code>start_sample</code> after the first rhythm annotation uses the rhythm in force at that sample. It was previously labelled <code>"(unlabelled)"</code> until the next annotation.</li>
+<li>A missing <code>subject</code> in <code><a href="../reference/tl_records.html">tl_records()</a></code> is an error. <code><a href="../reference/tl_bootstrap.html">tl_bootstrap()</a></code> used to leave such records out.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a ledger keeps groups whose <code>by</code> value is missing, for example answered time when <code>by = "response_reason"</code>, so shares add up to 1.</li>
+<li>Scoring row-bound ledgers is an error that explains what to do, because the episodes of the second ledger were lost.</li>
+<li>
+<code><a href="../reference/tl_ledger.html">tl_ledger()</a></code> records a note listing the labels present when no reference label matches <code>event</code>.</li>
+<li>
+<code><a href="../reference/read_wfdb_ann.html">write_wfdb_ann()</a></code> refuses unknown symbols and <code>aux</code> strings longer than 255 bytes.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="timeledger-010">timeledger 0.1.0<a class="anchor" aria-label="anchor" href="#timeledger-010"></a></h2><p class="text-muted">CRAN release: 2026-12-14</p>
 <ul><li>First release: time ledger, metrics with denominators, one-to-one and any-overlap matching, paired comparisons, subject bootstrap, WFDB adapter and epicmp-compatible AF statistics.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

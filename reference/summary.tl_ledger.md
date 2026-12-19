@@ -28,7 +28,9 @@ summary(object,
 ## Value
 
 A data frame of total durations per detector and state combination, with
-the share of the target period.
+the share of the target period. Missing values in a `by` column (for
+example no `response_reason`) form their own group, so the shares of
+each detector add up to 1.
 
 ## Examples
 
