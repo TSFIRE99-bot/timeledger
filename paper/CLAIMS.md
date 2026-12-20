@@ -7,7 +7,7 @@ says whether the evidence was produced and checked in this repository.
 | # | Claim (section) | Evidence | Status |
 |---|---|---|---|
 | 1 | The 100-minute example gives coverage 80%, answered sensitivity 100%, capture 1/3, episodes 1/2, one unmatched alarm, 0.75 false alarms per answered hour, burden 25% vs 12.5%, bounds 20% to 40% (Introduction) | `timeledger/inst/tinytest/test_acceptance.R` | passing (results/tests_summary.csv) |
-| 2 | harbinger replaces missing detections with "no event" (Introduction, Existing software) | harbinger 2.1.707 source, `R/har_eval.R` line 51; executed in CI: `results/comparators/r_toolkits.csv` (sensitivity equals full-period capture) | executed (CI) |
+| 2 | harbinger replaces missing detections with "no event" (Introduction, Existing software) | harbinger 2.1.707 and 2.2.787 source, `R/har_eval.R` line 51; 2.1.707 and 2.3.717 executed in CI with identical results: `results/comparators/r_toolkits.csv` (sensitivity equals full-period capture) | executed (CI) |
 | 3 | yardstick sensitivity drops missing estimates by default (same) | yardstick 1.5.0 source, `R/class-sens.R`, `na_rm = TRUE`; executed in CI: `results/comparators/r_toolkits.csv` (default equals answered-time sensitivity; `na_rm = FALSE` gives NA) | executed (CI) |
 | 4 | epicmp cannot represent abstention; any overlap is a match; AFL ends AF; 5-min learning period; undefined length selects nothing | WFDB 10.7.0 `app/epicmp.c`; executable runs in `results/*/epicmp_check.csv`; test `test_wfdb.R` | executed |
 | 5 | No located tool combines per-system answered time, abstention reasons, matching and paired comparison (Existing software) | `audit/PRIOR_ART.md` (searches listed; failure to locate is not proof of absence) | audit, falsifiable |
@@ -34,5 +34,5 @@ says whether the evidence was produced and checked in this repository.
 | 26 | Vignette code runs | vignettes rebuilt in `R CMD check` on CI | CI |
 | 27 | On CRAN since 2026-12-14 (0.1.0); the author knows of no outside user | https://cran.r-project.org/package=timeledger; statement of fact for users | true on 2026-12-19; recheck before submission |
 | 28 | ivs interval intersection reproduces the ledger's true-positive time exactly | `results/comparators/r_toolkits.csv` | executed (CI) |
-| 29 | Article renders to 9 pages and passes the rjtools structural checks | render-article workflow log and artifact | CI |
+| 29 | Article renders to 10 pages and passes the rjtools structural checks | render-article workflow log and artifact | CI |
 | 30 | Defects in 0.1.0 do not affect the reported numbers (Limitations) | AFDB, LTAFDB, outage and Apnea-ECG analyses rerun on 2026-12-19 with the corrected code; every CSV in `results/afdb`, `results/ltafdb`, `results/simulation` and `results/apnea` was equal (tolerance 1e-12) except `response_reasons.csv`, which the article does not use and which 0.1.0 wrote without its missing-reason rows | executed |

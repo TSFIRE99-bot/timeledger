@@ -125,7 +125,7 @@ applies it to time-indexed events.
 prior <- data.frame(
   Tool = c("WFDB epicmp", "CPSC 2021 scorer", "harbinger", "yardstick",
            "ivs / IRanges", "timescoring", "sed_eval", "pyannote.metrics"),
-  Version = c("10.7.0", "2021 release", "2.1.707", "1.5.0", "0.2.0 / 2.46.0",
+  Version = c("10.7.0", "2021 release", N$tk$harbinger_version[1], "1.5.0", "0.2.0 / 2.46.0",
               "0.0.7", "0.2.1", "docs 2026"),
   `Abstention or missing input` = c("not representable", "not representable",
     "scored as no event", "dropped by default", "left to the analyst",

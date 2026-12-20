@@ -79,7 +79,7 @@ applies it to time-indexed events.
 [Table 1]
 WFDB epicmp | 10.7.0 | not representable | any overlap
 CPSC 2021 scorer | 2021 release | not representable | onset/offset bands
-harbinger | 2.1.707 | scored as no event | soft window
+harbinger | 2.3.717 | scored as no event | soft window
 yardstick | 1.5.0 | dropped by default | none
 ivs / IRanges | 0.2.0 / 2.46.0 | left to the analyst | left to the analyst
 timescoring | 0.0.7 | scored as no event | overlap with tolerances
@@ -427,7 +427,7 @@ matching without naming it.
 
 The two defaults were also checked by running the packages on the same inputs,
 with abstained time coded as missing (`NA`). For Policy B of the two-detector
-example, harbinger 2.1.707 reported a
+example, harbinger 2.3.717 reported a
 sensitivity of 0.467,
 which equals full-period capture, and yardstick 1.5.0
 reported 0.840,

@@ -31,7 +31,9 @@ CRAN asks for updates no more than every one to two months.
    `paper/CLAIMS.md` with the release history and outside use. Remove
    `draft: true` and set the date.
 2. Run the render-article workflow. Check the PDF (20 pages at most, abstract
-   250 words at most) and the rjtools checks in its log.
+   250 words at most) and the rjtools checks in its log. Copy the workflow's
+   `r_toolkits.csv` into `results/comparators/` and match the package versions in
+   `paper/timeledger.bib`, since the workflow installs the newest ones.
 3. The author reads the whole article and the code changes, so that the
    statement on generative AI is accurate.
 4. Zip the rendered PDF, the article sources, the scripts, the saved results,

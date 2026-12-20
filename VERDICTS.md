@@ -16,9 +16,9 @@ Verified, not assumed:
   manual check skips HTML Tidy and math rendering, which the runner lacks).
 * The epicmp-compatible mode agrees with the compiled WFDB 10.7.0 `epicmp` in
   218 of 218 record-by-policy comparisons.
-* harbinger 2.1.707, yardstick 1.5.0 and ivs 0.2.0 were executed in CI on the
+* harbinger 2.3.717, yardstick 1.5.0 and ivs 0.2.0 were executed in CI on the
   same inputs (`results/comparators/r_toolkits.csv`).
-* The article renders with rjtools to 9 pages and passes every rjtools
+* The article renders with rjtools to 10 pages and passes every rjtools
   structural check (file names, title case, sentence-case sections, plain-text
   abstract, motivation letter, cited packages available).
 * Documentation website built by pkgdown (served once the repository is
