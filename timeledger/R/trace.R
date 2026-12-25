@@ -35,6 +35,7 @@ tl_trace <- function(ledger, record, from = -Inf, to = Inf, detector = NULL) {
 #' @export
 tl_explain <- function(ledger, match, alarm = NULL, episode = NULL) {
   stopifnot(inherits(match, "tl_match"))
+  ledger <- .check_ledger(ledger)
   s <- match$settings
   if (s$learning_period > 0) {
     lp_end <- .learning_end(ledger, s$learning_period)

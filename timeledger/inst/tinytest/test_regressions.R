@@ -121,6 +121,11 @@ expect_equal(unique(tl_match(stale(lw, lw$record == "y"))$episodes$record), "y")
 expect_equal(tl_compare(stale(led, led$detector != "none"))$table,
              tl_compare(led)$table)
 
+mb <- tl_match(led, learning_period = 5)
+id <- mb$episodes$episode_id[1]
+expect_equal(tl_explain(b, mb, episode = id)$start,
+             tl_explain(led[led$detector == "B", ], mb, episode = id)$start)
+
 # One index picks columns, as in any data frame.
 expect_equal(led["duration"], as.data.frame(led)["duration"])
 expect_equal(led[c("record", "start")], as.data.frame(led)[c("record", "start")])

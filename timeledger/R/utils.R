@@ -110,8 +110,10 @@
 .learning_end <- function(ledger, learning_period) {
   rec <- attr(ledger, "records")
   end <- rec$start + learning_period
+  if (learning_period <= 0) return(stats::setNames(end, rec$record))
+  starts <- split(ledger$start, ledger$record)
   for (i in seq_along(end)) {
-    b <- ledger$start[ledger$record == rec$record[i]]
+    b <- starts[[rec$record[i]]]
     j <- which.min(abs(b - end[i]))
     if (length(j) && abs(b[j] - end[i]) <= .time_tol(c(b, end[i]))) end[i] <- b[j]
   }
