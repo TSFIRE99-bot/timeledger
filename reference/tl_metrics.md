@@ -49,7 +49,8 @@ is known):
 
 - `false_alarms_per_*_hour`: alarms with no reference-event overlap per
   answered (or known) hour; `unmatched_alarms_per_answered_hour` also
-  counts redundant alarms.
+  counts redundant alarms. Alarms and hours in the learning period of
+  `match` are both left out.
 
 - `pred_burden_answered`, `ref_burden_answered`: predicted and reference
   event fractions on the same answered time; `ref_burden_full`:

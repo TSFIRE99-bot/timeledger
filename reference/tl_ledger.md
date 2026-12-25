@@ -89,6 +89,9 @@ negative. Its meaning comes from `missing`, which defaults to
 `"unknown"`. A missing score is never used to infer that the device was
 not worn; that needs an explicit `observation` table.
 
+Times of one record that differ only by floating-point rounding, such as
+`0.1 + 0.2` and `0.3`, are treated as the same time.
+
 ## Value
 
 A data frame of class `tl_ledger` with one row per interval and

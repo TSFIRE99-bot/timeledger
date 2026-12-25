@@ -15,7 +15,7 @@ tl_record_mean() for equal-record summaries."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,7 @@ is known):</p><ul><li><p><code>answer_coverage</code>: answered known time / kno
 <li><p><code>answered_sensitivity</code>: correctly flagged event time / event time during answered time.</p></li>
 <li><p><code>full_capture</code>: correctly flagged event time / all known event time. Unanswered event time counts as missed; its reasons are reported as <code>missed_*_min</code> rows.</p></li>
 <li><p><code>episode_sensitivity</code>: detected / eligible episodes under the matching policy in <code>match</code>.</p></li>
-<li><p><code>false_alarms_per_*_hour</code>: alarms with no reference-event overlap per answered (or known) hour; <code>unmatched_alarms_per_answered_hour</code> also counts redundant alarms.</p></li>
+<li><p><code>false_alarms_per_*_hour</code>: alarms with no reference-event overlap per answered (or known) hour; <code>unmatched_alarms_per_answered_hour</code> also counts redundant alarms. Alarms and hours in the learning period of <code>match</code> are both left out.</p></li>
 <li><p><code>pred_burden_answered</code>, <code>ref_burden_answered</code>: predicted and reference event fractions on the same answered time; <code>ref_burden_full</code>: reference event fraction over known time; <code>burden_diff_pp</code> is their difference in percentage points and <code>burden_error_min</code> in minutes.</p></li>
 <li><p><code>burden_bound_lower</code>, <code>burden_bound_upper</code>: the range of full-period predicted burden compatible with completing the unanswered time, keeping the answered labels fixed. This bounds the prediction, not the true burden.</p></li>
 </ul></div>

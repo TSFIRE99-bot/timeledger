@@ -38,6 +38,8 @@ tl_match(ledger, policy = c("one_to_one", "any_overlap"),
 
   Time at the start of each record excluded from matching (episodes are
   clipped; alarms ending inside it are set aside).
+  [`tl_metrics()`](https://tsfire99-bot.github.io/timeledger/reference/tl_metrics.md)
+  leaves the same time out of the hours behind alarm rates.
 
 - episode_merge_gap,alarm_merge_gap,alarm_min_duration:
 
@@ -97,8 +99,9 @@ latency is not defined and `latency_status` is
 ## Value
 
 An object of class `tl_match`: a list with `episodes` (one row per
-episode and detector), `alarms`, `pairs`, `settings` and `member_map`
-(which merged episode each original episode belongs to).
+episode and detector), `alarms`, `pairs`, `settings`, `member_map`
+(which merged episode each original episode belongs to) and `scored`
+(the records and detectors that were matched).
 
 ## Examples
 

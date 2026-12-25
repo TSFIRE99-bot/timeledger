@@ -60,7 +60,7 @@ The package depends only on base R (`graphics`, `stats`, `utils`).
 ## Citation
 
 Menneni T (2026). timeledger: Auditable Time Accounting for Evaluating
-Continuous Event Detectors. R package version 0.1.0.
+Continuous Event Detectors. R package version 0.1.1.
 <https://doi.org/10.32614/CRAN.package.timeledger>. Archived at
 <https://doi.org/10.5281/zenodo.24489065>.
 
@@ -73,7 +73,7 @@ From [CRAN](https://cran.r-project.org/package=timeledger):
 install.packages("timeledger")
 ```
 
-Development version from GitHub:
+From GitHub, which has version 0.1.1 before CRAN does:
 
 ``` r
 
@@ -83,8 +83,11 @@ remotes::install_github("TSFIRE99-bot/timeledger", subdir = "timeledger")
 
 ## Status
 
-Version 0.1.0 is on CRAN. The development version fixes several defects
-in it; see
+Version 0.1.1 fixes defects in 0.1.0 that could change results without a
+warning. If `packageVersion("timeledger")` says 0.1.0, please update.
+CRAN takes no new versions between 22 December 2026 and 7 January 2027,
+so until 0.1.1 is there, install it from GitHub as shown above. For the
+full list, see
 [NEWS](https://github.com/TSFIRE99-bot/timeledger/blob/master/timeledger/NEWS.md).
 The author knows of no outside users yet. If you try the package, please
 [say how it

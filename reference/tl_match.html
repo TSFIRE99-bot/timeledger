@@ -9,7 +9,7 @@ records the overlap behind every decision."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,7 +74,8 @@ records the overlap behind every decision.</p>
 
 <dt id="arg-learning-period">learning_period<a class="anchor" aria-label="anchor" href="#arg-learning-period"></a></dt>
 <dd><p>Time at the start of each record excluded from
-  matching (episodes are clipped; alarms ending inside it are set aside).</p></dd>
+  matching (episodes are clipped; alarms ending inside it are set aside).
+  <code><a href="tl_metrics.html">tl_metrics()</a></code> leaves the same time out of the hours behind alarm rates.</p></dd>
 
 <dt id="arg-episode-merge-gap-alarm-merge-gap-alarm-min-duration">episode_merge_gap,alarm_merge_gap,alarm_min_duration<a class="anchor" aria-label="anchor" href="#arg-episode-merge-gap-alarm-merge-gap-alarm-min-duration"></a></dt>
 <dd><p>Passed to
@@ -111,8 +112,9 @@ Otherwise <code>latency</code> is <code>NA</code> and <code>latency_status</code
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>tl_match</code>: a list with <code>episodes</code> (one row per
-  episode and detector), <code>alarms</code>, <code>pairs</code>, <code>settings</code> and <code>member_map</code>
-  (which merged episode each original episode belongs to).</p>
+  episode and detector), <code>alarms</code>, <code>pairs</code>, <code>settings</code>, <code>member_map</code>
+  (which merged episode each original episode belongs to) and <code>scored</code> (the
+  records and detectors that were matched).</p>
     </div>
 
     <div class="section level2">

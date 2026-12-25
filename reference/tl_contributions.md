@@ -21,7 +21,8 @@ tl_contributions(ledger, match = NULL)
 
 - match:
 
-  Optional `tl_match` from the same ledger.
+  Optional `tl_match` from the same ledger. It is an error if the match
+  lacks some of the ledger's records or detectors.
 
 ## Details
 
@@ -37,7 +38,8 @@ it), `missed_negative`, `missed_abstain`, `missed_no_input`,
 (positive time with unknown reference), and, when `match` is given,
 `episodes_eligible`, `episodes_detected`, `alarms`, `alarms_matched`,
 `alarms_redundant`, `alarms_false`, `alarms_unassessable`,
-`alarms_ineligible`.
+`alarms_ineligible`, `known_scored` and `answered_scored` (`known` and
+`answered` without the learning period of `match`).
 
 ## Value
 
@@ -60,6 +62,6 @@ tl_contributions(led, tl_match(led))
 #> 1               0              0                    0                 2
 #>   episodes_detected alarms alarms_matched alarms_redundant alarms_false
 #> 1                 1      2              1                0            1
-#>   alarms_unassessable alarms_ineligible
-#> 1                   0                 0
+#>   alarms_unassessable alarms_ineligible known_scored answered_scored
+#> 1                   0                 0          100              80
 ```

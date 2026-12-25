@@ -1,8 +1,8 @@
 # Equal-record summaries of metrics
 
-Averages per-record estimates so that each record (or, with
-`by = "subject"`, each subject) counts once, whatever its duration.
-Records whose metric is undefined are left out and counted.
+Averages per-record estimates so that each record counts once, whatever
+its duration. Records whose metric is undefined are left out and
+counted.
 
 ## Usage
 

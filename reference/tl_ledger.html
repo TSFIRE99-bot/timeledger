@@ -17,7 +17,7 @@ traced back to the seconds behind it."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -121,6 +121,8 @@ traced back to the seconds behind it.</p>
 negative. Its meaning comes from <code>missing</code>, which defaults to <code>"unknown"</code>.
 A missing score is never used to infer that the device was not worn; that
 needs an explicit <code>observation</code> table.</p>
+<p>Times of one record that differ only by floating-point rounding, such as
+<code>0.1 + 0.2</code> and <code>0.3</code>, are treated as the same time.</p>
     </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>

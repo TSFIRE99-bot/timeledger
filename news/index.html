@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">timeledger</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,21 +38,39 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="timeledger-development-version">timeledger (development version)<a class="anchor" aria-label="anchor" href="#timeledger-development-version"></a></h2>
-<p>These defects were found by the author while testing 0.1.0 after its release. The first four could change a result without any warning.</p>
-<ul><li>Keeping only some detectors of a ledger, as in <code>led[led$detector == "B", ]</code>, no longer makes <code><a href="../reference/tl_match.html">tl_match()</a></code> and <code><a href="../reference/tl_metrics.html">tl_metrics()</a></code> report that there are no eligible episodes. The record and detector information of a ledger now follows the rows that are kept.</li>
+<h2 class="pkg-version" data-toc-text="0.1.1" id="timeledger-011">timeledger 0.1.1<a class="anchor" aria-label="anchor" href="#timeledger-011"></a></h2>
+<p>This version fixes defects in 0.1.0. The author found them after the release. If you used 0.1.0, please update and run your analysis again.</p>
+<div class="section level3">
+<h3 id="fixes-that-can-change-results-0-1-1">Fixes that can change results<a class="anchor" aria-label="anchor" href="#fixes-that-can-change-results-0-1-1"></a></h3>
+<ul><li>Times that differ only by floating-point rounding, such as <code>0.1 + 0.2</code> and <code>0.3</code>, are the same time. Before, windows written as start + width could be refused as overlapping, one alarm could be counted as several, and an alarm that only touched an episode could detect it. Limits such as <code>merge_gap</code> and <code>min_episode_time</code> now also hold for gaps and durations equal to the limit.</li>
+<li>Keeping only some detectors or records of a ledger no longer makes <code><a href="../reference/tl_match.html">tl_match()</a></code> and <code><a href="../reference/tl_metrics.html">tl_metrics()</a></code> report that there are no eligible episodes. This holds for <code>led[led$detector == "B", ]</code> and for <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code>.</li>
+<li>
+<code>led["start"]</code> and <code>led[c("record", "start")]</code> pick columns, as in any data frame. They used to return one row of missing values.</li>
+<li>
+<code><a href="../reference/tl_metrics.html">tl_metrics()</a></code> and <code><a href="../reference/tl_contributions.html">tl_contributions()</a></code> refuse a <code>match</code> that lacks some of the ledger’s records or detectors. Those used to get a false-alarm rate of 0.</li>
+<li>Alarm rates per hour leave the <code>learning_period</code> of the match out of the hours, as they already did for the alarms. The rates were too low before. Results without a learning period do not change.</li>
 <li>Record and episode identifiers that contain <code>+</code> are matched correctly. Their episodes were previously treated as ineligible. <code><a href="../reference/tl_match.html">tl_match()</a></code> results have a new element, <code>member_map</code>, that links merged episodes to the original ones.</li>
 <li>
 <code><a href="../reference/wfdb_rhythm_intervals.html">wfdb_rhythm_intervals()</a></code> with a <code>start_sample</code> after the first rhythm annotation uses the rhythm in force at that sample. It was previously labelled <code>"(unlabelled)"</code> until the next annotation.</li>
 <li>A missing <code>subject</code> in <code><a href="../reference/tl_records.html">tl_records()</a></code> is an error. <code><a href="../reference/tl_bootstrap.html">tl_bootstrap()</a></code> used to leave such records out.</li>
 <li>
 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a ledger keeps groups whose <code>by</code> value is missing, for example answered time when <code>by = "response_reason"</code>, so shares add up to 1.</li>
-<li>Scoring row-bound ledgers is an error that explains what to do, because the episodes of the second ledger were lost.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-checks-and-messages-0-1-1">New checks and messages<a class="anchor" aria-label="anchor" href="#new-checks-and-messages-0-1-1"></a></h3>
+<ul><li>
+<code><a href="../reference/tl_ledger.html">tl_ledger()</a></code> warns about event rows without an identifier when the reference has an <code>episode</code> column, because they are in no episode count.</li>
 <li>
-<code><a href="../reference/tl_ledger.html">tl_ledger()</a></code> records a note listing the labels present when no reference label matches <code>event</code>.</li>
+<code><a href="../reference/tl_ledger.html">tl_ledger()</a></code> records a note when <code>"(unlabelled)"</code> time counts as non-event, and a note listing the labels present when no reference label matches <code>event</code>.</li>
+<li>
+<code>on_warning = "error"</code> also stops for answers given while input was declared unavailable.</li>
+<li>Scoring row-bound ledgers is an error that explains what to do, because the episodes of the second ledger were lost.</li>
+<li>A missing detector name, and episode metrics in <code><a href="../reference/tl_bootstrap.html">tl_bootstrap()</a></code> without a match, give a clear error.</li>
 <li>
 <code><a href="../reference/read_wfdb_ann.html">write_wfdb_ann()</a></code> refuses unknown symbols and <code>aux</code> strings longer than 255 bytes.</li>
+<li>The help page of <code><a href="../reference/tl_record_mean.html">tl_record_mean()</a></code> no longer mentions a <code>by</code> argument that does not exist.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="timeledger-010">timeledger 0.1.0<a class="anchor" aria-label="anchor" href="#timeledger-010"></a></h2><p class="text-muted">CRAN release: 2026-12-14</p>
 <ul><li>First release: time ledger, metrics with denominators, one-to-one and any-overlap matching, paired comparisons, subject bootstrap, WFDB adapter and epicmp-compatible AF statistics.</li>
