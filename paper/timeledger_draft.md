@@ -498,7 +498,7 @@ timeledger is new. Version 0.1.0 has been on CRAN since 14 December
 exercise in the repository has not been run. Testing after that release turned
 up defects in 0.1.0 that could change a result without a warning, for example
 when a ledger was cut down to one detector or when a record name contained a
-plus sign. The development version corrects them, and the package's NEWS file
+plus sign. Version 0.1.1 corrects them, and the package's NEWS file
 lists each one. None affects this article: rerunning the AFDB, LTAFDB,
 simulated-outage and Apnea-ECG analyses with the corrected code reproduced every
 reported number. The detector in the application is a published rule implemented
