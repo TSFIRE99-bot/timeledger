@@ -79,6 +79,8 @@
   times <- lapply(tabs[has], function(d) c(num(d$start), num(d$end)))
   id <- unlist(lapply(tabs[has], function(d) rep(as.character(d$record), 2)))
   v <- unlist(times)
+  # Numbers, not names, so that sorting does not depend on the locale.
+  id <- match(id, unique(id), incomparables = NA)
   use <- which(!is.na(id) & is.finite(v))
   o <- use[order(id[use], v[use])]
   n <- length(o)
