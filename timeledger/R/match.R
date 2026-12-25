@@ -51,11 +51,13 @@
 #' @param min_episode_time Minimum counted event time for eligibility.
 #' @param learning_period Time at the start of each record excluded from
 #'   matching (episodes are clipped; alarms ending inside it are set aside).
+#'   [tl_metrics()] leaves the same time out of the hours behind alarm rates.
 #' @param episode_merge_gap,alarm_merge_gap,alarm_min_duration Passed to
 #'   [tl_episodes()] and [tl_alarms()].
 #' @return An object of class `tl_match`: a list with `episodes` (one row per
-#'   episode and detector), `alarms`, `pairs`, `settings` and `member_map`
-#'   (which merged episode each original episode belongs to).
+#'   episode and detector), `alarms`, `pairs`, `settings`, `member_map`
+#'   (which merged episode each original episode belongs to) and `scored` (the
+#'   records and detectors that were matched).
 #' @examples
 #' fx <- tl_fixture("acceptance")
 #' led <- tl_ledger(fx$records, fx$reference, fx$predictions,
@@ -69,15 +71,17 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
                      min_episode_time = 0, learning_period = 0,
                      episode_merge_gap = 0, alarm_merge_gap = 0,
                      alarm_min_duration = 0) {
-  .check_ledger(ledger)
+  ledger <- .check_ledger(ledger)
   policy <- match.arg(policy)
   scope <- match.arg(scope)
   rec <- attr(ledger, "records")
+  lp_end <- .learning_end(ledger, learning_period)
   if (learning_period > 0) {
-    ledger <- tl_split(ledger, data.frame(record = rec$record,
-                                          time = rec$start + learning_period,
+    ledger <- tl_split(ledger, data.frame(record = names(lp_end),
+                                          time = unname(lp_end),
                                           stringsAsFactors = FALSE))
   }
+  tol <- .time_tol(c(rec$start, rec$end))
   eps <- tl_episodes(ledger, merge_gap = episode_merge_gap)
   ar <- .alarm_runs(ledger, alarm_merge_gap, alarm_min_duration)
   alarms <- ar$alarms
@@ -89,8 +93,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
   L$episode_id <- unname(map[L$ref_episode])
   L$episode_id[L$reference != "event"] <- NA_character_
   # Learning period: drop the first `learning_period` of each record.
-  lp_end <- rec$start[match(L$record, rec$record)] + learning_period
-  in_eval <- L$start >= lp_end
+  in_eval <- L$start >= lp_end[L$record]
   dets <- attr(ledger, "detectors")
   ep_rows <- list()
   al_rows <- list()
@@ -103,7 +106,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
     e <- eps
     e$detector <- rep(d, nrow(e))
     e$counted_time <- ifelse(e$episode_id %in% names(ct), ct[e$episode_id], 0)
-    e$eligible <- e$counted_time > 0 & e$counted_time >= min_episode_time
+    e$eligible <- e$counted_time > 0 & e$counted_time >= min_episode_time - tol
     e$eligibility_reason <- ifelse(e$eligible, NA_character_,
                                    ifelse(e$counted_time > 0,
                                           "below min_episode_time",
@@ -124,7 +127,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
     elig_pr <- pr[pr$episode_id %in% e$episode_id[e$eligible], , drop = FALSE]
     a <- alarms[alarms$detector == d, , drop = FALSE]
     if (policy == "one_to_one") {
-      chosen <- .match_one_to_one(elig_pr, e, a)
+      chosen <- .match_one_to_one(elig_pr, e, a, tol)
     } else {
       chosen <- elig_pr
     }
@@ -144,7 +147,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
     e$latency_status <- lat$status
     ep_rows[[d]] <- e
     # Alarm outcomes.
-    lp_alarm <- a$end <= rec$start[match(a$record, rec$record)] + learning_period
+    lp_alarm <- a$end <= lp_end[a$record]
     any_ev <- tapply(Ld$duration[Ld$reference == "event" & !is.na(Ld$alarm_id)],
                      Ld$alarm_id[Ld$reference == "event" & !is.na(Ld$alarm_id)],
                      sum)
@@ -176,7 +179,10 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
                                  alarm_merge_gap = alarm_merge_gap,
                                  alarm_min_duration = alarm_min_duration,
                                  time_unit = attr(ledger, "settings")$time_unit),
-                 member_map = map),
+                 member_map = map,
+                 scored = unique(data.frame(record = L$record,
+                                            detector = L$detector,
+                                            stringsAsFactors = FALSE))),
             class = "tl_match")
 }
 
@@ -184,8 +190,9 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
 # episode start then alarm start; for pair k, the conflicting pairs (sharing
 # its episode or alarm) form a contiguous block ending at k - 1, so
 # F[k] = best(F[k - 1], F[p(k)] + w[k]) with w = (1, overlap) compared
-# lexicographically. Ties keep F[k - 1], which prefers earlier pairs.
-.match_one_to_one <- function(pr, e, a) {
+# lexicographically. Ties, up to the rounding error `tol` of the times, keep
+# F[k - 1], which prefers earlier pairs.
+.match_one_to_one <- function(pr, e, a, tol = 0) {
   if (!nrow(pr)) return(pr)
   es <- e$start[match(pr$episode_id, e$episode_id)]
   as <- a$start[match(pr$alarm_id, a$alarm_id)]
@@ -213,7 +220,7 @@ tl_match <- function(ledger, policy = c("one_to_one", "any_overlap"),
     t1 <- tot[k]
     c2 <- cnt[p[k] + 1L] + 1
     t2 <- tot[p[k] + 1L] + pr$overlap[k]
-    better <- c2 > c1 || (c2 == c1 && t2 > t1 + 1e-12 * max(1, abs(t1)))
+    better <- c2 > c1 || (c2 == c1 && t2 > t1 + max(tol, 1e-12 * max(1, abs(t1))))
     take[k] <- better
     cnt[k + 1L] <- if (better) c2 else c1
     tot[k + 1L] <- if (better) t2 else t1

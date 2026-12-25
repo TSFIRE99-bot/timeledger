@@ -22,9 +22,11 @@ tl_split <- function(ledger, at) {
   }
   .require_cols(at, c("record", "time"), "at")
   L <- as.data.frame(ledger)
+  tol <- .time_tol(c(L$start, L$end))
   for (i in seq_len(nrow(at))) {
-    hit <- which(L$record == at$record[i] & L$start < at$time[i] &
-                   L$end > at$time[i])
+    # A time within rounding of a boundary is that boundary.
+    hit <- which(L$record == at$record[i] & at$time[i] - L$start > tol &
+                   L$end - at$time[i] > tol)
     if (!length(hit)) next
     right <- L[hit, ]
     right$start <- at$time[i]
@@ -34,11 +36,7 @@ tl_split <- function(ledger, at) {
   L$duration <- L$end - L$start
   L <- L[order(L$record, L$detector, L$start), ]
   rownames(L) <- NULL
-  keep_attr <- c("records", "reference_rows", "prediction_rows",
-                 "observation_rows", "detectors", "settings", "issues",
-                 "restrictions")
-  at_attr <- attributes(ledger)
-  for (a in intersect(keep_attr, names(at_attr))) attr(L, a) <- at_attr[[a]]
+  for (a in .ledger_attrs) attr(L, a) <- attr(ledger, a)
   class(L) <- c("tl_ledger", "data.frame")
   L
 }
@@ -80,7 +78,10 @@ tl_split <- function(ledger, at) {
 #' @export
 tl_compare <- function(ledger, detectors = attr(ledger, "detectors")[1:2],
                        ...) {
-  stopifnot(length(detectors) == 2)
+  ledger <- .check_ledger(ledger)
+  if (length(detectors) != 2 || anyNA(detectors)) {
+    stop("tl_compare() needs two detectors.", call. = FALSE)
+  }
   led <- .subset_detectors(ledger, detectors)
   own_m <- tl_match(led, ...)
   own <- tl_metrics(led, own_m)
@@ -179,7 +180,10 @@ tl_bootstrap <- function(contributions, metrics, B = 2000, conf = 0.95,
   }
   tu <- attr(cb, "time_unit")
   if (is.null(tu)) tu <- "s"
-  cb$unmatched <- if (!is.null(cb$alarms_false)) cb$alarms_false + cb$alarms_redundant else NA
+  if (!is.null(cb$alarms_false)) {
+    cb$unmatched <- cb$alarms_false + cb$alarms_redundant
+    cb <- .scored_time(cb)
+  }
   cb$burden_diff <- cb$positive_known - cb$event_answered
   cb$positive_or_unanswered <- cb$positive_target + cb$unanswered
   defs <- .metric_defs(tu)
@@ -187,6 +191,13 @@ tl_bootstrap <- function(contributions, metrics, B = 2000, conf = 0.95,
   bad <- setdiff(metrics, names(defs))
   if (length(bad)) stop(sprintf("Unknown or non-ratio metric(s): %s.",
                                 paste(bad, collapse = ", ")), call. = FALSE)
+  nomatch <- metrics[!vapply(defs[metrics], function(def) {
+    all(c(def[[2]], def[[3]]) %in% names(cb))
+  }, NA)]
+  if (length(nomatch)) {
+    stop(sprintf("%s: compute the contributions with a `match`.",
+                 paste(nomatch, collapse = ", ")), call. = FALSE)
+  }
   if (!is.null(seed)) set.seed(seed)
   subj <- sort(unique(cb$subject))
   ns <- length(subj)

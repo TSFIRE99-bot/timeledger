@@ -13,17 +13,19 @@ Done: public repository, CRAN release 0.1.0 (2026-12-14), Zenodo archive
 
 ## 2. Release 0.1.1 (from about 2027-01-14)
 
-CRAN asks for updates no more than every one to two months.
+CRAN takes no submissions from 2026-12-22 to 2027-01-07, and it asks for updates
+no more than every one to two months. The version number, NEWS and README are
+already set to 0.1.1.
 
 1. Add changes that came from user feedback to `timeledger/NEWS.md`.
-2. Set `Version: 0.1.1` in DESCRIPTION, change the NEWS heading to
-   `# timeledger 0.1.1`, and update `CITATION.cff` and the README citation.
+2. Remove the sentence about the CRAN break from `timeledger/README.md`.
 3. Push, check that all workflows pass, and run the build-tarball workflow.
 4. Upload the tarball to https://win-builder.r-project.org/upload.aspx and fill
    in `timeledger/cran-comments.md`.
 5. Upload it at https://cran.r-project.org/submit.html. The maintainer must click
    the confirmation link that CRAN emails.
-6. After acceptance, publish a GitHub release so that Zenodo archives it.
+6. After acceptance, set the version and date in `CITATION.cff` and publish a
+   GitHub release so that Zenodo archives it.
 
 ## 3. Submit the article (after 0.1.1 and real outside use)
 

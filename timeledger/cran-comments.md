@@ -11,7 +11,7 @@ Description field is now written as authors (year) <https:...>.
 * GitHub Actions: ubuntu-latest (R release and R devel), windows-latest (R
   release), macos-latest (R release), `R CMD check --as-cran` with vignettes
   and the PDF manual.
-* Local: Windows 11, R 4.6.2 (package tests).
+* Local: Ubuntu 24.04, R 4.3.3.
 * win-builder (R devel): [run on the release tarball and fill in before
   submitting]
 

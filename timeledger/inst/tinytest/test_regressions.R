@@ -103,3 +103,147 @@ expect_error(write_wfdb_ann(tf, data.frame(sample = c(1, 5), symbol = c("N", "zz
 expect_error(write_wfdb_ann(tf, data.frame(sample = 1, symbol = "+",
                                            aux = strrep("x", 300))), "255")
 expect_false(file.exists(tf))
+
+# Other packages (dplyr among them) filter a ledger without calling its `[`
+# method, so the attributes still describe the full ledger. Results must follow
+# the rows.
+stale <- function(l, keep) {
+  y <- as.data.frame(l)[keep, ]
+  a <- attributes(l)
+  a$row.names <- attr(y, "row.names")
+  attributes(y) <- a
+  y
+}
+b <- stale(led, led$detector == "B")
+expect_equal(eps_of(b, "B"), eps_of(led, "B"))
+expect_equal(nrow(tl_episodes(b)), nrow(tl_episodes(led)))
+expect_equal(unique(tl_match(stale(lw, lw$record == "y"))$episodes$record), "y")
+expect_equal(tl_compare(stale(led, led$detector != "none"))$table,
+             tl_compare(led)$table)
+
+# One index picks columns, as in any data frame.
+expect_equal(led["duration"], as.data.frame(led)["duration"])
+expect_equal(led[c("record", "start")], as.data.frame(led)[c("record", "start")])
+expect_equal(led[3:4], as.data.frame(led)[3:4])
+expect_inherits(led[names(led)], "tl_ledger")
+expect_equal(nrow(led[1:3, ]), 3L)
+
+# A match that lacks some of the ledger's detectors or records used to give
+# those a false-alarm rate of 0.
+expect_error(tl_metrics(led, tl_match(led[led$detector == "A", ])), "match")
+expect_error(tl_metrics(lw, tl_match(lw[lw$record == "x", ])), "match")
+mA <- tl_match(led)
+expect_equal(tl_metrics(led[led$detector == "A", ], mA)$estimate,
+             tl_metrics(led[led$detector == "A", ],
+                        tl_match(led[led$detector == "A", ]))$estimate)
+mA$scored <- NULL                       # saved by 0.1.0
+expect_equal(tl_metrics(led, mA)$estimate, tl_metrics(led, tl_match(led))$estimate)
+
+# Times that differ only by floating-point rounding are the same time. Windows
+# written as start + width leave gaps and overlaps of about 1e-16.
+k <- 0:49
+for (origin in c(0, 1e5, 1.7e9)) {
+  wn <- data.frame(record = "r", detector = "D", start = origin + k * 0.1,
+                   end = origin + k * 0.1 + 0.1, response = "positive")
+  rc <- tl_records("r", origin, origin + 5)
+  rf <- data.frame(record = "r", start = origin + c(0, 1, 4),
+                   end = origin + c(1, 4, 5), label = c("N", "AF", "N"))
+  l <- tl_ledger(rc, rf, wn)
+  expect_equal(nrow(tl_alarms(l)), 1L)
+  expect_equal(nrow(attr(l, "issues")), 0L)
+  expect_true(tl_check(l)$ok)
+  expect_equal(nrow(tl_validate(rc, rf, wn)), 0L)
+  wn$response[k >= 20] <- "negative"
+  expect_equal(nrow(tl_alarms(tl_ledger(rc, rf, wn))), 1L)
+}
+# 0.1 + 0.2 is not 0.3 in floating point: this alarm only touches the episode.
+rc <- tl_records("r", 0, 1)
+rf <- data.frame(record = "r", start = c(0, 0.3, 0.6), end = c(0.3, 0.6, 1),
+                 label = c("N", "AF", "N"))
+tch <- data.frame(record = "r", detector = "D", start = 0, end = 0.1 + 0.2,
+                  response = "positive")
+m <- tl_match(tl_ledger(rc, rf, tch, missing = "negative"))
+expect_false(m$episodes$detected)
+expect_equal(m$alarms$status, "false")
+# An episode whose reference rows meet up to rounding is one episode.
+rf2 <- data.frame(record = "r", start = c(0, 0.1, 0.3), label = c("N", "AF", "AF"),
+                  end = c(0.1, 0.1 + 0.2, 0.9))
+expect_equal(nrow(tl_episodes(tl_ledger(rc, rf2, tch))), 1L)
+# Results do not depend on the unit or the clock origin. The same random
+# recording is scored in whole steps and in decimal steps from a later origin.
+set.seed(20261225)
+for (i in 1:12) {
+  n <- 40
+  st <- sample(c("N", "AF", "unknown"), n, TRUE, c(0.5, 0.4, 0.1))
+  rs <- sample(c("positive", "negative", "abstain"), n, TRUE, c(0.4, 0.45, 0.15))
+  u <- c(0.1, 0.7, 1 / 3)[i %% 3 + 1]
+  org <- c(0, 1.7e9)[i %% 2 + 1]
+  g <- c(1, 2, 2, 2, 3)
+  score <- function(from, step) {
+    s <- from + (seq_len(n) - 1) * step
+    l <- tl_ledger(tl_records("r", from, from + n * step),
+                   data.frame(record = "r", start = s, end = s + step, label = st),
+                   data.frame(record = "r", detector = "D", start = s,
+                              end = s + step, response = rs))
+    tl_match(l, episode_merge_gap = g[1] * step, alarm_merge_gap = g[2] * step,
+             alarm_min_duration = g[3] * step, min_episode_time = g[4] * step,
+             learning_period = g[5] * step)
+  }
+  a <- score(0, 1)
+  b <- score(org, u)
+  cols <- c("episode_id", "eligible", "detected", "alarm_id", "n_alarms")
+  expect_equal(b$episodes[, cols], a$episodes[, cols])
+  expect_equal(b$alarms[, c("alarm_id", "status", "episode_id")],
+               a$alarms[, c("alarm_id", "status", "episode_id")])
+}
+# Real gaps stay, however short they are for the unit.
+gp <- data.frame(record = "r", detector = "D", start = c(0, 0.5 + 1e-9),
+                 end = c(0.5, 1), response = "positive")
+expect_equal(nrow(tl_alarms(tl_ledger(rc, rf, gp))), 2L)
+
+# Alarm rates leave the learning period out of the hours as well.
+lp <- tl_ledger(tl_records("r", 0, 2),
+                data.frame(record = "r", start = 0, end = 2, label = "N"),
+                data.frame(record = "r", detector = "D", start = c(0, 1.5, 1.6),
+                           end = c(1.5, 1.6, 2),
+                           response = c("negative", "positive", "negative")),
+                time_unit = "h")
+rate <- function(x) {
+  tl_get(x, c("false_alarms_per_answered_hour", "false_alarms_per_known_hour",
+              "unmatched_alarms_per_answered_hour"))$estimate
+}
+expect_equal(rate(tl_metrics(lp, tl_match(lp, learning_period = 1))), c(1, 1, 1))
+expect_equal(rate(tl_metrics(lp, tl_match(lp))), c(0.5, 0.5, 0.5))
+expect_equal(tl_get(tl_metrics(lp, tl_match(lp, learning_period = 1)),
+                    "answer_coverage")$denominator, 2)
+
+# Event time without an episode identifier is not in any episode count.
+ep <- data.frame(record = "r", start = c(0, 0.2, 0.4, 0.6, 0.8),
+                 end = c(0.2, 0.4, 0.6, 0.8, 1),
+                 label = c("N", "AF", "N", "AF", "N"),
+                 episode = c(NA, "e1", NA, NA, NA))
+iss <- attr(tl_ledger(rc, ep, tch), "issues")
+expect_equal(iss$severity, "warning")
+expect_equal(iss$row, 4L)
+expect_true(grepl("episode", iss$issue))
+
+# Unlabelled time that counts as non-event is pointed out.
+un <- data.frame(record = "r", start = c(0, 0.2), end = c(0.2, 1),
+                 label = c("(unlabelled)", "AF"))
+expect_true(any(grepl("(unlabelled)", attr(tl_ledger(rc, un, tch), "issues")$detail,
+                      fixed = TRUE)))
+expect_equal(nrow(attr(tl_ledger(rc, un, tch, unknown = "(unlabelled)"),
+                       "issues")), 0L)
+
+# `on_warning = "error"` covers answers given without input.
+nip <- data.frame(record = "r", start = 0, end = 1, status = "unavailable")
+expect_error(tl_ledger(rc, rf, tch, nip, on_warning = "error"),
+             "declared unavailable")
+
+# Clear errors instead of failures deep inside.
+nd <- rbind(tch, tch)
+nd$detector[2] <- NA
+expect_error(tl_ledger(rc, rf, nd), "missing or non-finite value")
+expect_error(tl_ledger(rc, rf, NULL), "`predictions` must be a data frame")
+expect_error(tl_bootstrap(tl_contributions(led), "episode_sensitivity", B = 5),
+             "match")

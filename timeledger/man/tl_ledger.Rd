@@ -54,6 +54,9 @@ Time not covered by any prediction row is not silently treated as
 negative. Its meaning comes from \code{missing}, which defaults to \code{"unknown"}.
 A missing score is never used to infer that the device was not worn; that
 needs an explicit \code{observation} table.
+
+Times of one record that differ only by floating-point rounding, such as
+\code{0.1 + 0.2} and \code{0.3}, are treated as the same time.
 }
 \value{
 A data frame of class \code{tl_ledger} with one row per interval and

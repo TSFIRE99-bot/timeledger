@@ -1,7 +1,7 @@
 Package: timeledger
 Type: Package
 Title: Auditable Time Accounting for Evaluating Continuous Event Detectors
-Version: 0.1.0.9000
+Version: 0.1.1
 Authors@R: person("Tejas", "Menneni", role = c("aut", "cre", "cph"),
     email = "estupidio89@gmail.com")
 Description: Evaluates detectors of events in long continuous recordings,

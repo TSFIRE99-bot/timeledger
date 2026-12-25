@@ -3,9 +3,8 @@
 \alias{tl_record_mean}
 \title{Equal-record summaries of metrics}
 \description{
-Averages per-record estimates so that each record (or, with
-\code{by = "subject"}, each subject) counts once, whatever its duration.
-Records whose metric is undefined are left out and counted.
+Averages per-record estimates so that each record counts once, whatever its
+duration. Records whose metric is undefined are left out and counted.
 }
 \usage{
 tl_record_mean(metrics)

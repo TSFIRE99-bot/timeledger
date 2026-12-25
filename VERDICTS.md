@@ -7,7 +7,7 @@ Verified, not assumed:
 * `R CMD check --as-cran`, including vignettes and the PDF manual, on GitHub
   Actions: Ubuntu (R release and R devel), macOS and Windows (R release). See
   the R-CMD-check workflow of the latest commit.
-* 259 test expectations, all passing, covering the mandatory
+* 327 test expectations, all passing, covering the mandatory
   100-minute fixture, the zero-overlap burden fixture, every edge case in the
   specification, shift/split/shuffle invariants, input validation, WFDB round
   trips, print/plot methods, and an independent brute-force implementation

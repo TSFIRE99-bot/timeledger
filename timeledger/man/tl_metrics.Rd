@@ -26,7 +26,7 @@ is known):
 \item \code{answered_sensitivity}: correctly flagged event time / event time during answered time.
 \item \code{full_capture}: correctly flagged event time / all known event time. Unanswered event time counts as missed; its reasons are reported as \code{missed_*_min} rows.
 \item \code{episode_sensitivity}: detected / eligible episodes under the matching policy in \code{match}.
-\item \code{false_alarms_per_*_hour}: alarms with no reference-event overlap per answered (or known) hour; \code{unmatched_alarms_per_answered_hour} also counts redundant alarms.
+\item \code{false_alarms_per_*_hour}: alarms with no reference-event overlap per answered (or known) hour; \code{unmatched_alarms_per_answered_hour} also counts redundant alarms. Alarms and hours in the learning period of \code{match} are both left out.
 \item \code{pred_burden_answered}, \code{ref_burden_answered}: predicted and reference event fractions on the same answered time; \code{ref_burden_full}: reference event fraction over known time; \code{burden_diff_pp} is their difference in percentage points and \code{burden_error_min} in minutes.
 \item \code{burden_bound_lower}, \code{burden_bound_upper}: the range of full-period predicted burden compatible with completing the unanswered time, keeping the answered labels fixed. This bounds the prediction, not the true burden.
 }

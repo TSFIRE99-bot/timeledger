@@ -37,9 +37,9 @@ tl_explain <- function(ledger, match, alarm = NULL, episode = NULL) {
   stopifnot(inherits(match, "tl_match"))
   s <- match$settings
   if (s$learning_period > 0) {
-    rec <- attr(ledger, "records")
-    ledger <- tl_split(ledger, data.frame(record = rec$record,
-                                          time = rec$start + s$learning_period,
+    lp_end <- .learning_end(ledger, s$learning_period)
+    ledger <- tl_split(ledger, data.frame(record = names(lp_end),
+                                          time = unname(lp_end),
                                           stringsAsFactors = FALSE))
   }
   ar <- .alarm_runs(ledger, s$alarm_merge_gap, s$alarm_min_duration)
@@ -104,6 +104,7 @@ tl_explain <- function(ledger, match, alarm = NULL, episode = NULL) {
 plot.tl_ledger <- function(x, record = NULL, from = NULL, to = NULL,
                            detectors = NULL, include = NULL, time_scale = 1,
                            xlab = "time", legend = TRUE, ...) {
+  x <- .sync_ledger(x)
   L <- as.data.frame(x)
   if (is.null(record)) record <- L$record[1]
   if (is.null(detectors)) detectors <- attr(x, "detectors")

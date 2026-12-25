@@ -12,7 +12,8 @@ tl_contributions(ledger, match = NULL)
 }
 \arguments{
 \item{ledger}{A \code{tl_ledger}.}
-\item{match}{Optional \code{tl_match} from the same ledger.}
+\item{match}{Optional \code{tl_match} from the same ledger. It is an error if the
+  match lacks some of the ledger's records or detectors.}
 }
 \details{
 Durations are in the ledger's time unit. Columns:
@@ -27,7 +28,9 @@ available, and the answered part of it), \code{missed_negative},
 response), \code{positive_unknown_ref} (positive time with unknown reference),
 and, when \code{match} is given, \code{episodes_eligible}, \code{episodes_detected},
 \code{alarms}, \code{alarms_matched}, \code{alarms_redundant}, \code{alarms_false},
-\code{alarms_unassessable}, \code{alarms_ineligible}.
+\code{alarms_unassessable}, \code{alarms_ineligible}, \code{known_scored} and
+\code{answered_scored} (\code{known} and \code{answered} without the learning period of
+\code{match}).
 }
 \value{
 A data frame with one row per record and detector.

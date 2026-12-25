@@ -19,7 +19,8 @@ tl_match(ledger, policy = c("one_to_one", "any_overlap"),
 \item{min_overlap}{Pairs need overlap strictly greater than this.}
 \item{min_episode_time}{Minimum counted event time for eligibility.}
 \item{learning_period}{Time at the start of each record excluded from
-  matching (episodes are clipped; alarms ending inside it are set aside).}
+  matching (episodes are clipped; alarms ending inside it are set aside).
+  \code{\link[=tl_metrics]{tl_metrics()}} leaves the same time out of the hours behind alarm rates.}
 \item{episode_merge_gap,alarm_merge_gap,alarm_min_duration}{Passed to
   \code{\link[=tl_episodes]{tl_episodes()}} and \code{\link[=tl_alarms]{tl_alarms()}}.}
 }
@@ -58,8 +59,9 @@ Otherwise \code{latency} is \code{NA} and \code{latency_status} says why.
 }
 \value{
 An object of class \code{tl_match}: a list with \code{episodes} (one row per
-  episode and detector), \code{alarms}, \code{pairs}, \code{settings} and \code{member_map}
-  (which merged episode each original episode belongs to).
+  episode and detector), \code{alarms}, \code{pairs}, \code{settings}, \code{member_map}
+  (which merged episode each original episode belongs to) and \code{scored} (the
+  records and detectors that were matched).
 }
 \examples{
 fx <- tl_fixture("acceptance")

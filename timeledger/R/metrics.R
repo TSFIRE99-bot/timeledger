@@ -16,10 +16,13 @@
 #' response), `positive_unknown_ref` (positive time with unknown reference),
 #' and, when `match` is given, `episodes_eligible`, `episodes_detected`,
 #' `alarms`, `alarms_matched`, `alarms_redundant`, `alarms_false`,
-#' `alarms_unassessable`, `alarms_ineligible`.
+#' `alarms_unassessable`, `alarms_ineligible`, `known_scored` and
+#' `answered_scored` (`known` and `answered` without the learning period of
+#' `match`).
 #'
 #' @param ledger A `tl_ledger`.
-#' @param match Optional `tl_match` from the same ledger.
+#' @param match Optional `tl_match` from the same ledger. It is an error if the
+#'   match lacks some of the ledger's records or detectors.
 #' @return A data frame with one row per record and detector.
 #' @examples
 #' fx <- tl_fixture("acceptance")
@@ -28,7 +31,7 @@
 #' tl_contributions(led, tl_match(led))
 #' @export
 tl_contributions <- function(ledger, match = NULL) {
-  .check_ledger(ledger)
+  ledger <- .check_ledger(ledger)
   L <- as.data.frame(ledger)
   rec <- attr(ledger, "records")
   known <- L$reference != "unknown"
@@ -74,6 +77,13 @@ tl_contributions <- function(ledger, match = NULL) {
     k_e <- .group_key(e$record, e$detector)
     k_a <- .group_key(a$record, a$detector)
     k_o <- .group_key(out$record, out$detector)
+    # Without this, records or detectors the match has never seen would get
+    # zero alarms and zero episodes. Matches saved by 0.1.0 have no `scored`.
+    if (!is.null(match$scored) &&
+        !all(k_o %in% .group_key(match$scored$record, match$scored$detector))) {
+      stop("`match` lacks some records or detectors of the ledger. ",
+           "Run tl_match() on the same ledger.", call. = FALSE)
+    }
     cnt <- function(k, w) {
       v <- tapply(as.numeric(w), factor(k, levels = k_o), sum)
       v[is.na(v)] <- 0
@@ -87,6 +97,10 @@ tl_contributions <- function(ledger, match = NULL) {
     out$alarms_false <- cnt(k_a, a$status == "false")
     out$alarms_unassessable <- cnt(k_a, a$status == "unassessable")
     out$alarms_ineligible <- cnt(k_a, a$status == "ineligible_overlap")
+    lp_end <- .learning_end(ledger, match$settings$learning_period)
+    scored <- pmax(0, L$end - pmax(L$start, lp_end[L$record]))
+    out$known_scored <- as.numeric(tapply(scored * known, key, sum))
+    out$answered_scored <- as.numeric(tapply(scored * (known & ans), key, sum))
   }
   out <- out[order(out$detector, out$record), ]
   rownames(out) <- NULL
@@ -115,11 +129,11 @@ tl_contributions <- function(ledger, match = NULL) {
          "no positive time on reference-known rows"),
     list("episode_sensitivity", "episodes_detected", "episodes_eligible",
          "proportion", 1, "no eligible episodes"),
-    list("false_alarms_per_answered_hour", "alarms_false", "answered",
+    list("false_alarms_per_answered_hour", "alarms_false", "answered_scored",
          "per hour", 1 / hr, "no answered reference-known time"),
-    list("false_alarms_per_known_hour", "alarms_false", "known",
+    list("false_alarms_per_known_hour", "alarms_false", "known_scored",
          "per hour", 1 / hr, "no reference-known time"),
-    list("unmatched_alarms_per_answered_hour", "unmatched", "answered",
+    list("unmatched_alarms_per_answered_hour", "unmatched", "answered_scored",
          "per hour", 1 / hr, "no answered reference-known time"),
     list("pred_burden_answered", "positive_known", "answered", "proportion",
          1, "no answered reference-known time"),
@@ -134,6 +148,15 @@ tl_contributions <- function(ledger, match = NULL) {
     list("burden_bound_upper", "positive_or_unanswered", "target",
          "proportion", 1, "empty target period")
   )
+}
+
+# Contributions saved by 0.1.0 have no time without the learning period.
+.scored_time <- function(cb) {
+  for (k in c("known", "answered")) {
+    nm <- paste0(k, "_scored")
+    if (is.null(cb[[nm]])) cb[[nm]] <- cb[[k]]
+  }
+  cb
 }
 
 #' Performance metrics with their denominators
@@ -158,7 +181,8 @@ tl_contributions <- function(ledger, match = NULL) {
 #'   policy in `match`.
 #' * `false_alarms_per_*_hour`: alarms with no reference-event overlap per
 #'   answered (or known) hour; `unmatched_alarms_per_answered_hour` also
-#'   counts redundant alarms.
+#'   counts redundant alarms. Alarms and hours in the learning period of
+#'   `match` are both left out.
 #' * `pred_burden_answered`, `ref_burden_answered`: predicted and reference
 #'   event fractions on the same answered time; `ref_burden_full`: reference
 #'   event fraction over known time; `burden_diff_pp` is their difference in
@@ -190,6 +214,7 @@ tl_metrics <- function(ledger, match = NULL, level = c("both", "record",
 
 .metrics_from_contrib <- function(cb, level = "both") {
   tu <- attr(cb, "time_unit")
+  if (!is.null(cb$alarms_false)) cb <- .scored_time(cb)
   pooled <- NULL
   if (level %in% c("both", "pooled")) {
     num_cols <- setdiff(names(cb), c("record", "detector", "subject"))
@@ -254,9 +279,8 @@ tl_metrics <- function(ledger, match = NULL, level = c("both", "record",
 
 #' Equal-record summaries of metrics
 #'
-#' Averages per-record estimates so that each record (or, with
-#' `by = "subject"`, each subject) counts once, whatever its duration.
-#' Records whose metric is undefined are left out and counted.
+#' Averages per-record estimates so that each record counts once, whatever its
+#' duration. Records whose metric is undefined are left out and counted.
 #'
 #' @param metrics A `tl_metrics` object computed with `level` `"both"` or
 #'   `"record"`.

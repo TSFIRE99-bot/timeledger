@@ -87,6 +87,7 @@ tl_records <- function(record, start = 0, end, subject = record,
 
   bad <- is.na(df$record) | !is.finite(df$start) | !is.finite(df$end)
   if (state != "label") bad <- bad | is.na(df[[state]])
+  for (k in key) bad <- bad | is.na(df[[k]])
   if (any(bad)) {
     iss <- rbind(iss, .issue("error", name, df$record[bad], df$.row[bad],
                              "missing or non-finite value"))
@@ -241,9 +242,10 @@ tl_records <- function(record, start = 0, end, subject = record,
 #'
 #' Runs the input checks of [tl_ledger()] and returns the issues found.
 #' Errors stop [tl_ledger()]; warnings and notes are kept as the `issues`
-#' attribute of the ledger. [tl_ledger()] adds two checks that need its other
-#' arguments: event labels that never occur in the reference, and answers given
-#' while input was declared unavailable.
+#' attribute of the ledger. [tl_ledger()] adds checks that need its other
+#' arguments: event labels that never occur in the reference, unlabelled time
+#' that counts as non-event, event intervals without an episode identifier, and
+#' answers given while input was declared unavailable.
 #'
 #' @inheritParams tl_ledger
 #' @return A data frame of issues with columns `severity` (`"error"`,
@@ -257,6 +259,11 @@ tl_records <- function(record, start = 0, end, subject = record,
 tl_validate <- function(records, reference, predictions, observation = NULL) {
   rc <- .check_records(records)
   if (any(rc$issues$severity == "error")) return(rc$issues)
+  sn <- .snap_times(rc$records, list(reference, predictions, observation))
+  rc$records <- sn$records
+  reference <- sn$streams[[1]]
+  predictions <- sn$streams[[2]]
+  observation <- sn$streams[[3]]
   out <- list(rc$issues,
               .prepare_stream(reference, "reference", "label",
                               rc$records)$issues,

@@ -20,6 +20,9 @@
 #' A missing score is never used to infer that the device was not worn; that
 #' needs an explicit `observation` table.
 #'
+#' Times of one record that differ only by floating-point rounding, such as
+#' `0.1 + 0.2` and `0.3`, are treated as the same time.
+#'
 #' @param records Record table, usually from [tl_records()]: columns `record`,
 #'   `start`, `end`, and optionally `subject`, `fs`, `n_samples`.
 #' @param reference Reference intervals: columns `record`, `start`, `end`,
@@ -66,7 +69,14 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
   rc <- .check_records(records)
   issues <- rc$issues
   .stop_on(issues)
-  records <- rc$records
+  sn <- .snap_times(rc$records, list(reference, predictions, observation))
+  records <- sn$records
+  reference <- sn$streams[[1]]
+  predictions <- sn$streams[[2]]
+  observation <- sn$streams[[3]]
+  .require_cols(reference, c("record", "start", "end", "label"), "reference")
+  .require_cols(predictions, c("record", "detector", "start", "end", "response"),
+                "predictions")
 
   if (!"reason" %in% names(predictions)) {
     predictions$reason <- rep(NA_character_, nrow(predictions))
@@ -116,8 +126,11 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
   led <- do.call(rbind, pieces)
   rownames(led) <- NULL
   notes <- .ledger_notes(led)
-  issues <- rbind(issues, notes, .event_label_note(ref$label, event))
+  issues <- rbind(issues, notes, .episode_id_note(ref),
+                  .event_label_note(ref$label, event),
+                  .unlabelled_note(ref$label, c(event, unknown)))
   rownames(issues) <- NULL
+  if (on_warning == "error") .stop_on(issues, "warning")
   structure(led, class = c("tl_ledger", "data.frame"),
             records = records, reference_rows = ref, prediction_rows = prd,
             observation_rows = obs, detectors = detectors,
@@ -265,6 +278,24 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
                  paste(utils::head(present, 10), collapse = ", ")))
 }
 
+# Episode counts are built from the `episode` column when there is one, so event
+# rows without an identifier would be missing from them unnoticed.
+.episode_id_note <- function(ref) {
+  w <- which(ref$state == "event" & is.na(ref$episode))
+  if (!length(w)) return(.empty_issues())
+  .issue("warning", "reference", ref$record[w], ref$.row[w],
+         "event interval without an episode identifier is left out of episode counts",
+         sprintf("[%s, %s)", ref$start[w], ref$end[w]))
+}
+
+# The label wfdb_rhythm_intervals() gives to time without a stated rhythm.
+.unlabelled_note <- function(label, declared) {
+  lab <- "(unlabelled)"
+  if (!lab %in% label || lab %in% declared) return(.empty_issues())
+  .issue("note", "reference", NA, NA, "unlabelled time counts as non-event",
+         sprintf("add \"%s\" to `unknown` to leave it out", lab))
+}
+
 #' Check the accounting identities of a ledger
 #'
 #' Verifies that, for every record and detector, the ledger rows are
@@ -280,7 +311,7 @@ tl_ledger <- function(records, reference, predictions, observation = NULL,
 #'                    time_unit = "min"))
 #' @export
 tl_check <- function(ledger, tol = 1e-9) {
-  .check_ledger(ledger)
+  ledger <- .check_ledger(ledger)
   rec <- attr(ledger, "records")
   g <- split(ledger, list(ledger$record, ledger$detector), drop = TRUE)
   res <- lapply(g, function(x) {
@@ -334,6 +365,7 @@ summary.tl_ledger <- function(object, by = c("reference", "observation",
 
 #' @export
 print.tl_ledger <- function(x, n = 10, ...) {
+  x <- .sync_ledger(x)
   rec <- attr(x, "records")
   iss <- attr(x, "issues")
   cat(sprintf("<tl_ledger> %d rows | %d record(s) | detector(s): %s | time unit: %s\n",
@@ -354,9 +386,7 @@ print.tl_ledger <- function(x, n = 10, ...) {
 #' @export
 as.data.frame.tl_ledger <- function(x, ...) {
   class(x) <- "data.frame"
-  attributes(x)[c("records", "reference_rows", "prediction_rows",
-                  "observation_rows", "detectors", "settings",
-                  "issues")] <- NULL
+  attributes(x)[.ledger_attrs] <- NULL
   x
 }
 
@@ -366,22 +396,18 @@ as.data.frame.tl_ledger <- function(x, ...) {
 #' @export
 `[.tl_ledger` <- function(x, i, j, drop = FALSE) {
   at <- attributes(x)
-  y <- as.data.frame(x)[i, j, drop = drop]
+  # One index, as in x["start"], picks columns; two pick rows and columns.
+  n_index <- nargs() - 1L - !missing(drop)
+  y <- if (n_index < 2L) {
+    if (missing(i)) return(x)
+    as.data.frame(x)[i]
+  } else {
+    as.data.frame(x)[i, j, drop = drop]
+  }
   if (is.data.frame(y) && all(names(x) %in% names(y))) {
-    for (a in c("records", "reference_rows", "prediction_rows",
-                "observation_rows", "detectors", "settings", "issues")) {
-      attr(y, a) <- at[[a]]
-    }
-    if (nrow(y)) {
-      attr(y, "detectors") <- intersect(at$detectors, y$detector)
-      ids <- unique(y$record)
-      for (a in c("records", "reference_rows", "prediction_rows",
-                  "observation_rows")) {
-        tab <- at[[a]]
-        attr(y, a) <- tab[tab$record %in% ids, , drop = FALSE]
-      }
-    }
+    for (a in .ledger_attrs) attr(y, a) <- at[[a]]
     class(y) <- c("tl_ledger", "data.frame")
+    y <- .sync_ledger(y)
   }
   y
 }

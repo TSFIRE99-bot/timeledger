@@ -23,13 +23,14 @@
 #'                       time_unit = "min"))
 #' @export
 tl_episodes <- function(ledger, merge_gap = 0) {
-  .check_ledger(ledger)
+  ledger <- .check_ledger(ledger)
   ref <- attr(ledger, "reference_rows")
   rec <- attr(ledger, "records")
-  d1 <- attr(ledger, "detectors")[1]
-  # Use one detector's rows: the reference columns are identical across
-  # detectors.
-  L <- ledger[ledger$detector == d1 & !is.na(ledger$ref_episode), ]
+  # Use one detector's rows per record: the reference columns are identical
+  # across detectors.
+  L <- as.data.frame(ledger)
+  L <- L[L$detector == L$detector[match(L$record, L$record)] &
+           !is.na(L$ref_episode), ]
   empty <- data.frame(episode_id = character(), record = character(),
                       start = numeric(), end = numeric(),
                       event_time = numeric(), n_fragments = integer(),
@@ -104,6 +105,7 @@ tl_episodes <- function(ledger, merge_gap = 0) {
 
 .merge_episodes <- function(sp, refk, gap) {
   grp <- integer(nrow(sp))
+  tol <- .time_tol(c(sp$start, sp$end))
   g <- 1L
   grp[1] <- g
   for (i in seq_len(nrow(sp))[-1]) {
@@ -114,8 +116,8 @@ tl_episodes <- function(ledger, merge_gap = 0) {
     covered <- sum(pmin(between$end, sp$start[i]) -
                      pmax(between$start, sp$end[i - 1]))
     known_gap <- nrow(between) > 0 && all(between$state == "nonevent") &&
-      abs(covered - gap_len) < 1e-9
-    if (!(same && gap_len <= gap && known_gap)) g <- g + 1L
+      abs(covered - gap_len) <= max(1e-9, tol * nrow(between))
+    if (!(same && gap_len <= gap + tol && known_gap)) g <- g + 1L
     grp[i] <- g
   }
   groups <- split(sp, grp)
@@ -177,7 +179,10 @@ tl_alarms <- function(ledger, merge_gap = 0, min_duration = 0) {
   key <- .group_key(pos$record, pos$detector)
   prev_end <- c(-Inf, pos$end[-nrow(pos)])
   prev_key <- c("", key[-length(key)])
-  new <- key != prev_key | (pos$start - prev_end) > merge_gap
+  # Sums and differences of times carry rounding errors, so a gap or duration
+  # equal to the limit may come out slightly on the wrong side of it.
+  tol <- .time_tol(c(pos$start, pos$end))
+  new <- key != prev_key | (pos$start - prev_end) > merge_gap + tol
   run <- .run_id(new)
   k <- stats::ave(as.numeric(new), key, FUN = cumsum)
   ids <- sprintf("%s:%s:a%03d", pos$record, pos$detector, as.integer(k))
@@ -193,7 +198,7 @@ tl_alarms <- function(ledger, merge_gap = 0, min_duration = 0) {
                     if (all(is.na(z))) NA_real_ else min(z, na.rm = TRUE)
                   })),
                   stringsAsFactors = FALSE)
-  keep <- a$positive_time >= min_duration
+  keep <- a$positive_time >= min_duration - tol
   row_alarm[pos$.i] <- ids
   row_alarm[!(row_alarm %in% a$alarm_id[keep])] <- NA_character_
   list(alarms = a[keep, , drop = FALSE], row_alarm = row_alarm,
