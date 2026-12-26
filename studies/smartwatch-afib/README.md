@@ -42,4 +42,4 @@ Rscript analysis.R tables && Rscript analysis.R main && Rscript analysis.R repea
 python3 check.py && python3 reviews.py && (cd page && python3 build.py)
 ```
 
-The two pooling steps take about 2 and 8 minutes on four cores.
+The two pooling steps take about 2 and 6 minutes on four cores.
