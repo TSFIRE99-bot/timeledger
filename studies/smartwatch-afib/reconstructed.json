@@ -184,5 +184,59 @@
    ]
   ],
   "unique": true
+ },
+ "Rajakariar 2020 | KardiaBand": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [],
+  "solutions": [
+   [
+    34,
+    2,
+    0,
+    13,
+    127,
+    15
+   ]
+  ],
+  "unique": true
+ },
+ "Scholten 2022 | Move ECG": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 3,
+  "missed_figures": [],
+  "solutions": [
+   [
+    156,
+    4,
+    24,
+    8,
+    148,
+    31
+   ]
+  ],
+  "unique": true
+ },
+ "Scholten 2022 | KardiaMobile 6L": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 3,
+  "missed_figures": [],
+  "solutions": [
+   [
+    157,
+    1,
+    19,
+    12,
+    127,
+    41
+   ]
+  ],
+  "unique": true
  }
 }

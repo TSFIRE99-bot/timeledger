@@ -102,25 +102,26 @@ SPECIAL = {
     "PMC10207675": ("same people", "Meeting abstract of Briosa e Gala 2025"),
     "PMC10207340": ("same people", "Meeting abstract of Briosa e Gala 2025"),
     "PMC9779881": ("same people", "Meeting abstract of Pepplinkhuizen 2022"),
-    "PMC9707874": ("same people", "Meeting abstract of Scholten 2022 (full text not reached)"),
-    "38005669": ("same people", "Uses the recordings of Racine 2022 (full text not reached)"),
+    "PMC9707874": ("same people", "Meeting abstract of Scholten 2022"),
+    "38005669": ("same people", "Uses the recordings of Racine 2022"),
     "PPR361896": ("same people", "Preprint of HUAMI 2021"),
     # fits, but the counts cannot be worked out
     "36444370": ("no counts", "Apple Watch 4, Toronto, 200 people: counts by true rhythm not given"),
     "37667685": ("no counts", "Huawei Watch GT2 Pro, 656 people: unreadable results not reported"),
     "38161560": ("no counts", "Apple Watch 6, Riyadh, 469 people: inconclusive results not reported"),
-    # may fit, but the full text could not be opened from here
-    "38794854": ("not reached", "Mueller 2024, Apple Watch 5 after valve surgery"),
-    "35850242": ("not reached", "Scholten 2022, Apple Watch 5, Withings and KardiaMobile 6L"),
+    # may fit, but the full text could not be opened
+    "38794854": ("no counts", "Mueller 2024, Apple Watch 5 after valve surgery: inconclusive results "
+                              "were left out and their number is not given"),
+    "35850242": ("included", "Scholten 2022 (Withings watch; the Apple Watch counts are not exact)"),
     "35738855": ("not reached", "Ford 2022, two Apple Watch algorithm versions"),
-    "39642697": ("not reached", "Withings ECG software 2, 2025"),
+    "39642697": ("not reached", "Withings ECG software 2, 2025; the abstract does not say how many "
+                                "readings had no answer"),
     "40345017": ("not reached", "ChatGPT reading watch tracings, 2025; may not test the maker's result"),
-    "31911507": ("not reached", "Rajakariar 2020, KardiaBand; abstract fits several sets of counts"),
-    "36334937": ("not reached", "Racine 2022, Apple Watch 5; counts quoted elsewhere do not agree"),
+    "31911507": ("included", "Rajakariar 2020"),
+    "36334937": ("included", "Racine 2022"),
     "32091929": ("not reached", "Seshadri 2020, Apple Watch 4"),
-    "32354449": ("not reached", "Chen 2020, Amazfit band 1S; abstract leaves the split open"),
-    "29535065": ("not reached", "Bumgarner 2018, KardiaBand; counts known only from Campo 2022 "
-                                "and the abstract, used in the wider repeat"),
+    "32354449": ("included", "Chen 2020"),
+    "29535065": ("included", "Bumgarner 2018"),
 }
 
 # Found in the reference lists or tables of reviews, not by the search.

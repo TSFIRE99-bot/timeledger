@@ -59,6 +59,14 @@ def score_ci(k, n):                     # Wilson, 95%
     return (c - h) / d, (c + h) / d
 
 
+def simple_ci(k, n, digits=None):       # p +/- 1.96 standard errors, cut off at 0 and 1
+    p = k / n
+    h = 1.959964 * math.sqrt(p * (1 - p) / n)
+    if digits is not None:              # some papers add it to the rounded percentage
+        p = shown(p, digits) / 100
+    return max(p - h, 0.0), min(p + h, 1.0)
+
+
 def ratio(a, b):
     return a / b if b else float("nan")
 
@@ -93,12 +101,13 @@ def check(name, printed, digits, counts):
 
 
 def ci_misses(ci, counts):
-    """Units of the last digit by which the limits differ (exact or Wilson)."""
+    """Units of the last digit by which the limits differ (best of three usual methods)."""
     total = 0
     for name, (lo, hi, digits) in ci.items():
         a, b = FIGURES[name](*counts)
         total += min(round((abs(shown(l, digits) - lo) + abs(shown(h, digits) - hi))
-                           * 10 ** digits) for l, h in (exact_ci(a, b), score_ci(a, b)))
+                           * 10 ** digits) for l, h in (exact_ci(a, b), score_ci(a, b), simple_ci(a, b),
+                                         simple_ci(a, b, digits)))
     return total
 
 
@@ -214,6 +223,27 @@ CASES["Fiorina 2024 | Apple Watch 4, ECG 2.0"] = {
     "also": lambda t, f, i, p, n, j: i + j == 195 - 157,
     "percent": pct(0, sens_all=62, spec_all=79, sens_ans=81, spec_ans=96),
     "ci": lims(0, sens_all=(52, 72), spec_all=(71, 86), sens_ans=(69, 89), spec_ans=(90, 98))}
+
+
+# Rajakariar 2020, Table 2: 191 people. The 9 whose second tracing was "no-analysis"
+# are not in the table; data.py adds them. All unclassified readings were sinus rhythm.
+CASES["Rajakariar 2020 | KardiaBand"] = {
+    "sizes": [(a, 191 - a) for a in range(29, 39)],
+    "percent": pct(1, sens_ans=94.4, spec_ans=90.7, ppv_ans=72.3, npv_ans=98.4, acc_ans=91.5,
+                   sens_all=94.4, spec_all=81.9, ppv_all=54.8, npv_all=98.4, acc_all=84.3)}
+
+# Scholten 2022. Table II lists what two cardiologists said about each tracing, so its
+# column totals are twice the number of tracings: Withings 374 SR and 367 AF (one
+# reading missing), Kardia 360 and 354. Table I gives the number with an answer. For the
+# Apple Watch 11 readings are missing, so its totals are not known exactly.
+for device, (af, sinus, answered, sens, spec, limits) in {
+        "Move ECG": (184, 187, 316, 97.5, 94.9, ((95.1, 99.9), (91.4, 98.4))),
+        "KardiaMobile 6L": (177, 180, 297, 99.4, 91.4, ((98.2, 100), (86.7, 96.1)))}.items():
+    CASES["Scholten 2022 | " + device] = {
+        "sizes": [(af, sinus)],
+        "also": lambda t, f, i, p, n, j, answered=answered: t + f + p + n == answered,
+        "percent": pct(1, sens_ans=sens, spec_ans=spec),
+        "ci": lims(1, sens_ans=limits[0], spec_ans=limits[1])}
 
 
 def main():

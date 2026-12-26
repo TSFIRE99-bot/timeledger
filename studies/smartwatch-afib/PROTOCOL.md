@@ -192,3 +192,36 @@ Changes after the main result was known (2026-12-26):
     caught will be reported. The author had also been sent the results before the
     check. Whole-number counts worked out from percentages are checked by code
     (`reconstruct.py`), not by hand.
+
+13. **Five studies added.** The author opened seven papers that the AI assistant
+    could not open and shared them. All seven were read under the rules above. The
+    decisions below were committed before the new pooled result was calculated, but
+    the result for the first 13 studies was already known. The first result stays
+    in the repeats ("only the first 13 studies").
+    * **Racine 2022, Chen 2020, Bumgarner 2018:** included. The papers print every
+      count. Bumgarner's counts are the same as those used before in the wider
+      repeat. Two of its row totals (42 and 70) are printed the wrong way round.
+    * **Racine 2022** comes from the same hospital and team as Abu-Alrub 2022, and
+      the papers do not say whether some people are in both. A repeat leaves it out.
+    * **Rajakariar 2020:** included. Only one set of counts fits all ten
+      percentages in its Table 2. Its Figure 2 gives other totals (50 AF, 125 sinus
+      rhythm, 16 unclassified, against 47, 129 and 15). Table 2 is used because the
+      paper's results come from it. The 9 people whose tracing could not be analysed
+      are counted as no answer. The result is after up to two tries.
+    * **Scholten 2022:** the Withings watch is included. Its totals follow from
+      Tables I and II, and three sets of counts fit the percentages. The printed
+      limits choose one of them. The totals for the Apple Watch are known only to
+      within one person, so it does not meet the criteria. It is in the wider repeat
+      with middle values. Between 72% and 73% of its AF readings were caught.
+    * **Mueller 2024:** not included. It left inconclusive results out and does not
+      say how many there were.
+    * **Mannhart 2023:** read again from the publisher's PDF. Every value used is
+      the same as in Table 2.
+    * `reconstruct.py` can now also compare simple limits (estimate plus or minus
+      1.96 standard errors), which Scholten 2022 used. No earlier count changed.
+    * The repeats for several readings per person, more tries and flutter now leave
+      out the new studies that they concern.
+    * The author's check covers 18 papers. One more number that is wrong on purpose
+      was added, so there are four.
+    * Still not opened: Ford 2022, Seshadri 2020, Caillol 2021, Withings ECG
+      software 2 (abstract only) and the ChatGPT study.

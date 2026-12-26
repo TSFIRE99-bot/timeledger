@@ -18,10 +18,16 @@ Masimo W1 2026,Masimo W1,Masimo,main,first,1,not stated,148,1,29,0,168,8,worked 
 Pengel 2023,ScanWatch,Withings,main,first,1,not stated,5,0,1,0,162,8,printed,Table 2,no
 Pepplinkhuizen 2022,Apple Watch 6,Apple,main,first,up to 2,2.0,43,3,19,0,47,17,printed,"Table 2, first recording",no
 Wouters 2025,Apple Watch,Apple,main,best of up to 3,1,not stated,27,0,3,2,89,1,worked out,"Table 2 (27 of 27, 89 of 91) taken from 30 AF and 92 sinus; the text says 4 people got no answer. The paper files low or high heart rate under sinus",no
+Bumgarner 2018,KardiaBand,AliveCor,main,first,up to 2,not stated,63,5,23,7,37,34,printed,Table 2; its row totals 42 and 70 are printed the wrong way round,no
+Chen 2020,Amazfit Health Band 1S,Amazfit,main,first,1,"maker's, on a server",131,6,13,0,249,2,printed,"Table 1, wristband ECG",no
+Racine 2022,Apple Watch 5,Apple,main,first,1,not stated,129,17,41,7,437,95,printed,Results text; 8 people with other fast rhythms not analysed,no
+Rajakariar 2020,KardiaBand,AliveCor,main,best of up to 2,1,app 5.0.2,34,2,2,13,127,22,worked out,"Table 2, plus the 9 people with no analysis (38 AF and 162 sinus in all). Figure 2 prints other totals: 50 AF, 125 sinus, 16 unclassified",no
+Scholten 2022,Move ECG,Withings,main,best of up to 3,up to 2,not stated,156,4,24,8,148,31,worked out,"Tables I and II: 316 answered, 97.5/94.9; 184 AF, 187 sinus",no
 Mannhart 2023,KardiaMobile,AliveCor,handheld,first,1,not stated,37,2,8,3,81,34,worked out,"Table 2, 165 people with all five devices",no
 Pengel 2023,KardiaMobile 6L,AliveCor,handheld,first,1,not stated,6,0,0,4,111,54,printed,Table 2,no
+Scholten 2022,KardiaMobile 6L,AliveCor,handheld,best of up to 3,up to 2,not stated,157,1,19,12,127,41,worked out,"Tables I and II: 297 answered, 99.4/91.4; 177 AF, 180 sinus",no
 HUAMI 2021,"Amazfit band, standing",Amazfit,other,first,1,not stated,50,2,1,0,61,0,printed,"Results table, standing",no
 HUAMI 2021,"Amazfit band, after stairs",Amazfit,other,first,1,not stated,50,2,1,0,61,0,printed,"Results table, after climbing stairs",no
 Masimo W1 2026,"Masimo W1, printed table",Masimo,other,first,1,not stated,148,1,16,0,168,1,printed,Table 2 as printed,no
-Bumgarner 2018,KardiaBand,AliveCor,wider,first,several,not read,63,5,23,7,37,34,worked out,"Campo 2022, Table 6, and the abstract of the paper",no
+Scholten 2022,Apple Watch 5,Apple,wider,best of up to 3,up to 2,not stated,134,8,43,3,163,22,approximate,"Table I: 308 answered, 94.4/98.2; 184 to 186 AF and 187 to 189 sinus, middle values used",no
 Apple 2020,"Apple Watch, ECG 1.0",Apple,wider,first,1,1.0,236,4,37,1,238,24,printed,Company report; 46 more pairs had no recorded watch result,no

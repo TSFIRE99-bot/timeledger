@@ -50,14 +50,25 @@ STUDIES = {
         "both", "none declared", "excluded before cardioversion"),
     "Wouters 2025": ("PMC11737281", "10.2196/65139", "cardiology outpatients", "Belgium", 122,
         "two ways of enrolling", "left out", "none declared", "only AF or sinus enrolled"),
-    "Bumgarner 2018": ("", "10.1016/j.jacc.2018.03.003", "hospital, before cardioversion",
-        "United States", 100, "AF patients only", "not read", "not read", "not read"),
+    "Bumgarner 2018": ("", "10.1016/j.jacc.2018.03.003", "hospital, before and after cardioversion",
+        "United States", 100, "AF patients only", "left out",
+        "maker (AliveCor) lent bands; one author advises it", "counted as AF"),
+    "Chen 2020": ("", "10.1016/j.hrthm.2020.01.034", "hospital wards and clinics", "China", 401,
+        "separate AF and other groups", "both", "maker (Huami) paid and employs an author",
+        "not stated"),
+    "Racine 2022": ("", "10.1016/j.cjca.2022.08.222", "hospital cardiology", "France", 734,
+        "consecutive", "both", "public grant", "flutter and atrial tachycardia counted as AF"),
+    "Rajakariar 2020": ("", "10.1136/heartjnl-2019-316004", "3 hospitals", "Australia", 200,
+        "consecutive", "both", "none declared", "not stated"),
+    "Scholten 2022": ("", "10.1016/j.ahj.2022.06.010", "hospital, before and after cardioversion",
+        "Netherlands", 220, "AF or flutter patients only", "left out", "none declared", "left out"),
     "Apple 2020": ("", "Apple company report, December 2020", "maker's own trial",
         "United States", 588, "separate AF and sinus groups", "both", "maker (Apple)", "not read"),
 }
 
 # study, device, brand, use, attempts, readings per person, algorithm, counts, how, where
 R = "worked out"
+KARDIA6 = (157, 1, 19, 12, 127, 41)
 P = "printed"
 ROWS = [
     ("Abu-Alrub 2022", "Apple Watch 5", "Apple", "main", "first", "1", "not stated",
@@ -99,11 +110,24 @@ ROWS = [
     ("Wouters 2025", "Apple Watch", "Apple", "main", "best of up to 3", "1", "not stated",
      (27, 0, 3, 2, 89, 1), R, "Table 2 (27 of 27, 89 of 91) taken from 30 AF and 92 sinus; the "
      "text says 4 people got no answer. The paper files low or high heart rate under sinus"),
+    ("Bumgarner 2018", "KardiaBand", "AliveCor", "main", "first", "up to 2", "not stated",
+     (63, 5, 23, 7, 37, 34), P, "Table 2; its row totals 42 and 70 are printed the wrong way round"),
+    ("Chen 2020", "Amazfit Health Band 1S", "Amazfit", "main", "first", "1", "maker's, on a server",
+     (131, 6, 13, 0, 249, 2), P, "Table 1, wristband ECG"),
+    ("Racine 2022", "Apple Watch 5", "Apple", "main", "first", "1", "not stated",
+     (129, 17, 41, 7, 437, 95), P, "Results text; 8 people with other fast rhythms not analysed"),
+    ("Rajakariar 2020", "KardiaBand", "AliveCor", "main", "best of up to 2", "1", "app 5.0.2",
+     (34, 2, 2, 13, 127, 22), R, "Table 2, plus the 9 people with no analysis (38 AF and 162 "
+     "sinus in all). Figure 2 prints other totals: 50 AF, 125 sinus, 16 unclassified"),
+    ("Scholten 2022", "Move ECG", "Withings", "main", "best of up to 3", "up to 2", "not stated",
+     (156, 4, 24, 8, 148, 31), R, "Tables I and II: 316 answered, 97.5/94.9; 184 AF, 187 sinus"),
     # recorded, not pooled
     ("Mannhart 2023", "KardiaMobile", "AliveCor", "handheld", "first", "1", "not stated",
      (37, 2, 8, 3, 81, 34), R, "Table 2, 165 people with all five devices"),
     ("Pengel 2023", "KardiaMobile 6L", "AliveCor", "handheld", "first", "1", "not stated",
      (6, 0, 0, 4, 111, 54), P, "Table 2"),
+    ("Scholten 2022", "KardiaMobile 6L", "AliveCor", "handheld", "best of up to 3", "up to 2",
+     "not stated", KARDIA6, R, "Tables I and II: 297 answered, 99.4/91.4; 177 AF, 180 sinus"),
     # other versions of a main row
     ("HUAMI 2021", "Amazfit band, standing", "Amazfit", "other", "first", "1", "not stated",
      (50, 2, 1, 0, 61, 0), P, "Results table, standing"),
@@ -112,8 +136,9 @@ ROWS = [
     ("Masimo W1 2026", "Masimo W1, printed table", "Masimo", "other", "first", "1", "not stated",
      (148, 1, 16, 0, 168, 1), P, "Table 2 as printed"),
     # wider repeat only
-    ("Bumgarner 2018", "KardiaBand", "AliveCor", "wider", "first", "several", "not read",
-     (63, 5, 23, 7, 37, 34), R, "Campo 2022, Table 6, and the abstract of the paper"),
+    ("Scholten 2022", "Apple Watch 5", "Apple", "wider", "best of up to 3", "up to 2", "not stated",
+     (134, 8, 43, 3, 163, 22), "approximate", "Table I: 308 answered, 94.4/98.2; 184 to 186 AF and "
+     "187 to 189 sinus, middle values used"),
     ("Apple 2020", "Apple Watch, ECG 1.0", "Apple", "wider", "first", "1", "1.0",
      (236, 4, 37, 1, 238, 24), P, "Company report; 46 more pairs had no recorded watch result"),
 ]
@@ -130,7 +155,12 @@ CHECK = {
     "Doggart 2026 | Apple Watch": ("Doggart 2026", "Apple Watch, ECG 2.0"),
     "Fiorina 2024 | Apple Watch 4, ECG 1.0": ("Fiorina 2024", "Apple Watch 4, ECG 1.0"),
     "Fiorina 2024 | Apple Watch 4, ECG 2.0": ("Fiorina 2024", "Apple Watch 4, ECG 2.0"),
+    "Rajakariar 2020 | KardiaBand": ("Rajakariar 2020", "KardiaBand"),
+    "Scholten 2022 | Move ECG": ("Scholten 2022", "Move ECG"),
+    "Scholten 2022 | KardiaMobile 6L": ("Scholten 2022", "KardiaMobile 6L"),
 }
+# readings without an answer that the paper keeps out of its table
+ADDED = {"Rajakariar 2020 | KardiaBand": (0, 0, 2, 0, 0, 7)}
 
 
 # QUADAS-2, first pass by AI: risk of bias in who was enrolled, the watch result, the
@@ -162,6 +192,16 @@ QUALITY = {
         "only people booked for cardioversion; same people before and after"),
     "Wouters 2025": ("unclear", "high", "low", "low", "some",
         "result after up to 3 tries; low or high heart rate filed under sinus rhythm"),
+    "Bumgarner 2018": ("high", "low", "low", "low", "high",
+        "only people booked for cardioversion; same people before and after"),
+    "Chen 2020": ("high", "low", "unclear", "low", "high",
+        "AF and other groups picked separately; blinding not stated; paid for by the maker"),
+    "Racine 2022": ("low", "low", "unclear", "low", "some",
+        "consecutive; a heart ward with many rhythm problems; who read the 12-lead ECG not stated"),
+    "Rajakariar 2020": ("low", "high", "unclear", "low", "some",
+        "consecutive; result after up to 2 tries; figure 2 and table 2 do not agree"),
+    "Scholten 2022": ("high", "high", "unclear", "unclear", "high",
+        "only people booked for cardioversion; up to 3 tries; 12-lead reader knew other patient data"),
 }
 
 
@@ -171,7 +211,9 @@ def main():
     if set(found) != set(CHECK):
         sys.exit("reconstructed.json and CHECK do not list the same studies")
     for name, key in CHECK.items():
-        if not found[name]["unique"] or found[name]["solutions"] != [counts[key]]:
+        extra = ADDED.get(name, (0,) * 6)
+        solved = [[x + y for x, y in zip(c, extra)] for c in found[name]["solutions"]]
+        if not found[name]["unique"] or solved != [counts[key]]:
             sys.exit(f"{name}: {found[name]['solutions']} but data.py has {counts[key]}")
     with open("studies.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

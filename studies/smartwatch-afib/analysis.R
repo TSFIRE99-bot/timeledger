@@ -105,16 +105,22 @@ if (part == "main") {
 if (part == "repeats") {
   two <- c("sens_answered", "af_caught")
   masimo <- all_rows[all_rows$device == "Masimo W1, printed table", ]
+  without <- function(...) main[!main$study %in% c(...), ]
+  late <- c("Bumgarner 2018", "Chen 2020", "Racine 2022", "Rajakariar 2020", "Scholten 2022")
   sets <- list(
     "only printed counts" = main[main$counts == "printed", ],
-    "without several readings per person" = main[main$study != "Pepplinkhuizen 2022", ],
-    "without BASEL (Mannhart 2023)" = main[main$study != "Mannhart 2023", ],
-    "without Badertscher 2022" = main[main$study != "Badertscher 2022", ],
-    "without Wouters 2025 (up to 3 tries)" = main[main$study != "Wouters 2025", ],
-    "Masimo W1 as printed" = rbind(main[main$study != "Masimo W1 2026", ], masimo),
+    "only the first 13 studies" = without(late),
+    "without several readings per person" =
+      without("Pepplinkhuizen 2022", "Bumgarner 2018", "Scholten 2022"),
+    "without studies that allowed more tries" =
+      without("Wouters 2025", "Rajakariar 2020", "Scholten 2022"),
+    "without BASEL (Mannhart 2023)" = without("Mannhart 2023"),
+    "without Badertscher 2022" = without("Badertscher 2022"),
+    "without Racine 2022" = without("Racine 2022"),
+    "Masimo W1 as printed" = rbind(without("Masimo W1 2026"), masimo),
     "without studies that count flutter as AF" =
-      main[!main$study %in% c("Doggart 2026", "Fiorina 2024"), ],
-    "with Bumgarner 2018 and Apple 2020" = all_rows[all_rows$use %in% c("main", "wider"), ],
+      without("Doggart 2026", "Fiorina 2024", "Racine 2022", "Bumgarner 2018"),
+    "with Apple 2020 and Scholten's Apple Watch" = all_rows[all_rows$use %in% c("main", "wider"), ],
     "Apple Watch only" = main[main$brand == "Apple", ],
     "Withings only" = main[main$brand == "Withings", ])
   out <- do.call(rbind, lapply(names(sets), function(s) pooled(s, sets[[s]], two)))
