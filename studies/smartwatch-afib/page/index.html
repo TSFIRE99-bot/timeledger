@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smartwatch AFib accuracy</title>
+<meta name="claude:search" content="A one-page study result: how well smartwatch ECGs detect atrial fibrillation (AFib) when readings that ended without an answer are counted. Shows 13 studies and 19 watches as a dot chart with a brand filter, how earlier reviews used the same studies, how sure the result is, and the sources. Pink ECG-paper look. Also: smartwatch ECG accuracy review, inconclusive readings, meta-analysis page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafa,#1c1215);--paper:light-dark(#ffe9e7,#2c181d);--line:light-dark(#f6c9c6,#4a2830);
+--ink:light-dark(#21130f,#fbeceb);--soft:light-dark(#6a4f4c,#cfaeb0);--blue:light-dark(#1c5fc2,#5b9df0);--red:light-dark(#d3293d,#e8606f);--on:light-dark(#fff,#101b2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(33px,5.2vw,52px);font-weight:800;letter-spacing:-.02em;max-width:25ch}
+h2{font-size:clamp(25px,3.3vw,34px);font-weight:700;letter-spacing:-.01em;max-width:26ch}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto;display:grid;gap:20px;align-content:start}
+.hero{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 14px;max-width:none;justify-self:start;font-size:16px}
+.faces{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(4px,.7vw,9px)}
+.faces svg{display:block;width:100%;height:auto;overflow:visible}
+.key{display:grid;grid-template-columns:76fr 24fr 34fr;gap:18px}.key div{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-content:start}
+.key svg{width:34px;grid-row:span 2}.key .big{font-size:30px;font-weight:800}.key span{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,56px)}
+.col{margin:0}.filters{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--soft);border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.o{border:3px solid var(--blue);background:var(--bg)}.f{background:var(--blue)}.legend .b{width:26px;height:6px;border-radius:3px;background:var(--red);vertical-align:3px}
+.row{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:16px;align-items:center;padding:3px 0;border-radius:6px}
+.row:hover,.row:focus{background:var(--paper);outline-offset:0}
+.row b{font-weight:600;display:block;line-height:1.2}.row small{font-size:14px;color:var(--soft)}
+.all{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}.all b{font-weight:700;font-size:18px}
+.track{position:relative;height:36px;margin:0 46px 0 40px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc((100% - 1px)/7))}
+.track *{position:absolute;top:50%}.track .bar{height:6px;margin-top:-3px;background:var(--red);border-radius:3px}
+.dot{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.num{transform:translateY(-50%);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.num.l{transform:translate(-100%,-50%);margin-left:-13px;font-weight:700}.num.r{margin-left:13px}
+.axis{height:22px;background:none;font-size:14px;color:var(--soft)}.axis span{transform:translate(-50%,-50%)}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);padding:9px 12px;border-radius:6px;font-size:15px;line-height:1.4;max-width:290px;opacity:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.slope{display:block;width:100%}.slope text{font:15px "Source Sans 3",system-ui,sans-serif;fill:var(--ink)}.slope .h{fill:var(--soft)}
+.use{display:grid;gap:10px}.use div{display:grid;grid-template-columns:5.2rem 1fr;gap:12px;align-items:baseline}.use .big{font-size:34px;font-weight:800}
+.ci{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc((100% - 1px)/6))}.ci *{position:absolute;top:50%}
+.ci .bar{height:4px;margin-top:-2px;background:var(--red)}.ci .dot{background:var(--red);width:12px;height:12px;margin:-6px 0 0 -6px}
+.rep{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr) 8.6rem;gap:14px;align-items:center;font-size:16px}
+ul{margin:0;padding-left:20px;display:grid;gap:9px;max-width:66ch}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.faces{grid-template-columns:repeat(10,1fr);max-width:430px}.key{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr);gap:0;padding:7px 0}.row .track{height:30px}.rep{grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding-bottom:10px}.rep .ci{grid-column:1/-1;grid-row:2;height:24px}.axis.track{height:20px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Smartwatches catch 94% of AFib readings, or 76% if you count the ones with no answer</h1>
+<p>A smartwatch can take a short ECG and say whether it shows atrial fibrillation (AFib), a common irregular heartbeat. Sometimes it gives no answer. This page works out the results of 13 published studies both ways: with those readings left out, and with them counted.</p>
+<div class="faces" id="faces" role="img" aria-label="Of 100 readings taken during AFib, 76 were caught, 7 were called not AFib and 17 got no answer"></div>
+<div class="key" id="key"></div>
+<p class="note"><b>Preliminary.</b> An AI assistant searched the papers and collected the numbers. They have not yet been checked by hand. This is not medical advice.</p>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>It happened with every watch in every study</h2>
+<p>Each line is one watch in one study. The open circle leaves out the readings with no answer. The solid circle counts them all. Counting them can only lower the number, so the question is by how much. The red bar shows it.</p>
+<div class="filters" id="filters" role="group" aria-label="Show watches by brand"></div>
+<div class="legend"><span><i class="o"></i>AFib caught, answered readings only</span><span><i class="f"></i>AFib caught, all readings</span><span><i class="b"></i>the drop</span></div>
+<div id="chart"></div>
+<details><summary>Show the numbers as a table</summary><div class="scroll"><table class="stack" id="tab"></table></div></details>
+</div></section>
+
+<section class="band hero"><div class="in two">
+<div class="in col"><h2>No answer is the bigger problem, not wrong answers</h2>
+<p>Across these studies the watches took 1,432 readings during AFib and failed to catch it in 356. In 260 of those, about three in four, the watch gave no answer. In 96 it said the rhythm was not AFib.</p>
+<p>No answer is not the same as a wrong answer: you can try again. In one Irish study, readings with no answer fell from 17.6% on the first try to 6.4% after three.</p></div>
+<div class="in col"><h2>Counting can change which watch looks best</h2>
+<p>In a French study of 200 people, the Withings watch came first of three when unanswered readings were left out, and last when they were counted. In a Swiss study of four watches the order stayed almost the same.</p>
+<svg class="slope" id="slope" height="250" role="img" aria-label="French study. Answered readings only: Withings 97.5%, Samsung 94.6%, Apple 92.6%. All readings: Samsung 88%, Apple 87%, Withings 78%."></svg></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Earlier reviews used the same study with different numbers</h2>
+<p>Two 2025 reviews both included the Swiss study of the Apple Watch 6. They did not use the same version of its result.</p>
+<div class="two">
+<div class="use"><h3>AFib caught by the Apple Watch 6, same study</h3>
+<div><span class="big">93%</span><span>in <a href="https://doi.org/10.1016/j.jacadv.2024.101538">Shahid 2025</a>: readings with no answer left out</span></div>
+<div><span class="big">85%</span><span>in <a href="https://doi.org/10.1097/ms9.0000000000003155">Luo 2025</a>: every reading counted</span></div></div>
+<div class="use"><h3>One review also mixed the two kinds</h3>
+<div><span class="big">8</span><span>results in Luo 2025 counted every reading</span></div>
+<div><span class="big">4</span><span>left out the readings with no answer</span></div></div>
+</div>
+<p>Averaging the two kinds together gives a number that describes neither. This part was not planned in advance, and it covers only the results that also appear in the 13 studies here or in the wider check.</p>
+<details><summary>Show which number each review used</summary><div class="scroll"><table class="stack" id="rev"></table></div></details>
+</div></section>
+
+<section class="band hero"><div class="in">
+<h2>The drop stays when parts are taken out, but its size changes</h2>
+<p>The main result is a drop of <b id="main"></b> percentage points. Each line repeats it with one choice changed. The bars show 95% intervals. With only the counts that papers printed, the drop is 13 points instead of 18, so part of the size may come from the counts that had to be worked out.</p>
+<div id="reps"></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div class="in col"><h2>What is new here, and what is not</h2>
+<ul><li>The idea is not new. <a href="https://doi.org/10.1016/j.hrthm.2025.11.003">Doggart and colleagues</a> set out how to report these readings in 2026, tested it at one hospital and recalculated Apple's own data. A <a href="https://doi.org/10.1016/j.jacadv.2026.102709">letter by Doggart</a> warned that reviews mix the two kinds of number.</li>
+<li>Apple printed both numbers in a company report in 2020. Eight of the 13 papers here also printed both.</li>
+<li>This page adds the same calculation across 13 studies and six brands, and a line-by-line look at which number two reviews used.</li></ul></div>
+<div class="in col"><h2>What this cannot tell you</h2>
+<ul><li>Most people were tested in hospitals and clinics, often because they had heart trouble. Watch owners at home are different.</li>
+<li>Each result is about one reading, not weeks of wearing a watch.</li>
+<li>Watch software changes. Some of these versions are old.</li>
+<li>Most papers do not print every count. For 12 of the 19 watches the counts were worked out from the printed percentages.</li>
+<li>Eleven papers that might fit could not be opened, and three more did not report enough to include.</li></ul></div>
+</div></section>
+
+<section class="band hero"><div class="in">
+<h2>The 13 studies</h2>
+<div class="scroll"><table class="stack" id="src"></table></div>
+<p>The plan was written before the data were collected. Ten changes were made later, all before the main result was worked out, and each one is listed. Everything is open: <a href="https://github.com/TSFIRE99-bot/timeledger/tree/claude/quirky-newton-qssowd/studies/smartwatch-afib">the plan, the 425 search results with a reason for each, the data and the code</a>. The measures come from <a href="https://cran.r-project.org/package=timeledger">timeledger</a>, a free R package.</p>
+</div></section>
+<div id="tip" role="status"></div>
+<script>
+{
+const D={"waffle":[76,7,17],"rows":[{"study":"Abu-Alrub 2022","device":"Apple Watch 5","brand":"Apple","af":[87,7,6],"ans":0.92553,"all":0.87,"clear":0.86},{"study":"Abu-Alrub 2022","device":"Galaxy Watch Active","brand":"Samsung","af":[88,5,7],"ans":0.94624,"all":0.88,"clear":0.81},{"study":"Abu-Alrub 2022","device":"Move ECG","brand":"Withings","af":[78,2,20],"ans":0.975,"all":0.78,"clear":0.8},{"study":"Badertscher 2022","device":"ScanWatch","brand":"Withings","af":[19,6,9],"ans":0.76,"all":0.55882,"clear":0.86667},{"study":"Briosa e Gala 2025","device":"Apple Watch 6","brand":"Apple","af":[134,24,36],"ans":0.8481,"all":0.69072,"clear":0.72569},{"study":"Campo 2022","device":"ScanWatch","brand":"Withings","af":[77,3,20],"ans":0.9625,"all":0.77,"clear":0.74684},{"study":"Doggart 2026","device":"Apple Watch, ECG 2.0","brand":"Apple","af":[50,2,12],"ans":0.96154,"all":0.78125,"clear":0.81034},{"study":"Fiorina 2024","device":"Apple Watch 4, ECG 1.0","brand":"Apple","af":[20,13,21],"ans":0.60606,"all":0.37037,"clear":0.78472},{"study":"Fiorina 2024","device":"Apple Watch 4, ECG 2.0","brand":"Apple","af":[50,12,18],"ans":0.80645,"all":0.625,"clear":0.7913},{"study":"HUAMI 2021","device":"Amazfit band","brand":"Amazfit","af":[47,4,2],"ans":0.92157,"all":0.88679,"clear":1.0},{"study":"Kader 2025","device":"Apple Watch 7","brand":"Apple","af":[65,1,20],"ans":0.98485,"all":0.75581,"clear":0.0},{"study":"Mannhart 2023","device":"Apple Watch 6","brand":"Apple","af":[40,3,4],"ans":0.93023,"all":0.85106,"clear":0.75424},{"study":"Mannhart 2023","device":"Galaxy Watch 3","brand":"Samsung","af":[40,2,5],"ans":0.95238,"all":0.85106,"clear":0.74576},{"study":"Mannhart 2023","device":"ScanWatch","brand":"Withings","af":[27,4,16],"ans":0.87097,"all":0.57447,"clear":0.75424},{"study":"Mannhart 2023","device":"Fitbit Sense","brand":"Fitbit","af":[31,4,12],"ans":0.88571,"all":0.65957,"clear":0.78814},{"study":"Masimo W1 2026","device":"Masimo W1","brand":"Masimo","af":[148,1,29],"ans":0.99329,"all":0.83146,"clear":0.95455},{"study":"Pengel 2023","device":"ScanWatch","brand":"Withings","af":[5,0,1],"ans":1.0,"all":0.83333,"clear":0.95294},{"study":"Pepplinkhuizen 2022","device":"Apple Watch 6","brand":"Apple","af":[43,3,19],"ans":0.93478,"all":0.66154,"clear":0.73438},{"study":"Wouters 2025","device":"Apple Watch","brand":"Apple","af":[27,0,3],"ans":1.0,"all":0.9,"clear":0.96739}],"pooled":{"ans":0.94193,"ansci":[0.89527,0.97047],"all":0.75798,"allci":[0.68785,0.80949]},"drop":[0.18395,0.1374,0.23058],"repeats":[{"name":"Main result (13 studies)","est":0.18395,"lo":0.1374,"hi":0.23058,"main":1},{"name":"Only counts the papers printed (5 studies)","est":0.12981,"lo":0.08452,"hi":0.23588},{"name":"Without the study with several readings per person","est":0.17855,"lo":0.13044,"hi":0.22936},{"name":"Without the Swiss study of four watches","est":0.18557,"lo":0.13413,"hi":0.24025},{"name":"Without a study from the same Swiss hospital","est":0.18015,"lo":0.13229,"hi":0.23146},{"name":"Without the study that allowed three tries","est":0.18774,"lo":0.13862,"hi":0.24084},{"name":"Masimo counts exactly as printed","est":0.17579,"lo":0.13164,"hi":0.22103},{"name":"Without studies that count flutter as AFib","est":0.16602,"lo":0.12493,"hi":0.21399},{"name":"With two extra sources (15 studies)","est":0.18483,"lo":0.1429,"hi":0.22659},{"name":"Apple Watch only (8 studies)","est":0.17727,"lo":0.10743,"hi":0.25549},{"name":"Withings only (5 studies)","est":0.23055,"lo":0.19275,"hi":0.26773}],"slope":[{"brand":"Apple","ans":0.92553,"all":0.87},{"brand":"Samsung","ans":0.94624,"all":0.88},{"brand":"Withings","ans":0.975,"all":0.78}],"reviews":[{"review":"Shahid 2025, JACC Advances","study":"Mannhart 2023","device":"Apple Watch 6","sens":"93","fits":"answered only","note":""},{"review":"Shahid 2025, JACC Advances","study":"Pepplinkhuizen 2022","device":"Apple Watch 6","sens":"93.5","fits":"answered only","note":""},{"review":"Shahid 2025, JACC Advances","study":"Abu-Alrub 2022","device":"Apple Watch 5","sens":"90","fits":"unclear","note":"the paper gives 95 and 90 for cardiologists reading the Apple tracings, so these may be those two numbers swapped"},{"review":"Shahid 2025, JACC Advances","study":"Apple 2020","device":"Apple Watch, ECG 1.0","sens":"98.3","fits":"answered only","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Mannhart 2023","device":"Apple Watch 6","sens":"85","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Mannhart 2023","device":"Galaxy Watch 3","sens":"85","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Mannhart 2023","device":"ScanWatch","sens":"58","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Mannhart 2023","device":"Fitbit Sense","sens":"66","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Abu-Alrub 2022","device":"Apple Watch 5","sens":"87","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Abu-Alrub 2022","device":"Galaxy Watch Active","sens":"88","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Abu-Alrub 2022","device":"Move ECG","sens":"78","fits":"all readings","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Briosa e Gala 2025","device":"Apple Watch 6","sens":"67.4","fits":"all readings","note":"from an earlier meeting abstract of the same study, which says 67.4% is 'if all ECGs were included'"},{"review":"Luo 2025, Ann Med Surg","study":"Fiorina 2024","device":"Apple Watch 4, ECG 1.0","sens":"61","fits":"answered only","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Campo 2022","device":"ScanWatch","sens":"96.3","fits":"answered only","note":"the paper's own figure 'excluding Other and Noise', which also leaves out other arrhythmias"},{"review":"Luo 2025, Ann Med Surg","study":"Badertscher 2022","device":"ScanWatch","sens":"76","fits":"answered only","note":""},{"review":"Luo 2025, Ann Med Surg","study":"Bumgarner 2018","device":"KardiaBand","sens":"93","fits":"answered only","note":""}],"studies":[{"study":"Abu-Alrub 2022","doi":"10.3389/fcvm.2022.836375","people":"200","devices":"Apple Watch 5; Galaxy Watch Active; Move ECG","where":"hospital, ablation patients, France","handling":"reported both ways","ties":"public grant"},{"study":"Badertscher 2022","doi":"10.1016/j.hroo.2022.02.004","people":"319","devices":"ScanWatch","where":"hospital cardiology, Switzerland","handling":"left out","ties":"no grant for the study"},{"study":"Briosa e Gala 2025","doi":"10.1016/j.hroo.2025.03.019","people":"483","devices":"Apple Watch 6","where":"3 hospitals, heart disease, United Kingdom","handling":"reported both ways","ties":"research charity; ring maker lent rings"},{"study":"Campo 2022","doi":"10.2196/37280","people":"262","devices":"ScanWatch","where":"4 hospital sites, France","handling":"reported both ways","ties":"maker (Withings) paid and employs authors"},{"study":"Doggart 2026","doi":"10.1016/j.hrthm.2025.11.003","people":"296","devices":"Apple Watch, ECG 2.0","where":"one hospital, Ireland","handling":"reported both ways","ties":"authors own or work for a rival ECG company (PulseAI)"},{"study":"Fiorina 2024","doi":"10.1093/ehjdh/ztae047","people":"393","devices":"Apple Watch 4, ECG 1.0; Apple Watch 4, ECG 2.0","where":"hospital cardiology, France","handling":"reported both ways","ties":"a rival ECG company (Cardiologs) paid and employs authors"},{"study":"HUAMI 2021","doi":"10.1186/s12872-021-02363-1","people":"114","devices":"Amazfit band","where":"hospital, China","handling":"reported both ways","ties":"none declared"},{"study":"Kader 2025","doi":"10.1016/j.heliyon.2025.e41682","people":"100","devices":"Apple Watch 7","where":"emergency department, Turkey","handling":"counted","ties":"none declared"},{"study":"Mannhart 2023","doi":"10.1016/j.jacep.2022.09.011","people":"201","devices":"Apple Watch 6; Galaxy Watch 3; ScanWatch; Fitbit Sense","where":"hospital, before heart procedures, Switzerland","handling":"reported both ways","ties":"authors list several device-maker grants"},{"study":"Masimo W1 2026","doi":"10.1016/j.hroo.2026.01.006","people":"356","devices":"Masimo W1","where":"clinics, United States","handling":"left out","ties":"maker (Masimo) employs authors"},{"study":"Pengel 2023","doi":"10.1017/S1047951122002244","people":"176","devices":"ScanWatch","where":"clinic, adults born with heart defects, Netherlands","handling":"left out","ties":"research grant"},{"study":"Pepplinkhuizen 2022","doi":"10.1016/j.cvdhj.2022.10.004","people":"74","devices":"Apple Watch 6","where":"hospital, before and after cardioversion, Netherlands","handling":"reported both ways","ties":"none declared"},{"study":"Wouters 2025","doi":"10.2196/65139","people":"122","devices":"Apple Watch","where":"cardiology outpatients, Belgium","handling":"left out","ties":"none declared"}]};
+const $=i=>document.getElementById(i),p=v=>v==null?'':(100*v).toFixed(0)+'%',p1=v=>v==null?'none':(100*v).toFixed(1)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const face=k=>{const t={a:'M5 15h3l2-6 2 11 2-5h2l1.5-6 2 11 1.5-5h2l1-5 1.5 9 1-4h1',w:'M5 15h4l2-7 2 11 1.5-4h4l2-7 2 11 1.5-4h1',n:''}[k];
+return `<svg viewBox="0 0 30 34" aria-hidden="true"><path d="M9 1h12l1 4H8zM8 29h14l-1 4H9z" fill="${k=='a'?'var(--blue)':k=='w'?'var(--soft)':'var(--red)'}" opacity=".55"/><rect x="2.5" y="4" width="25" height="26" rx="7" fill="${k=='a'?'var(--blue)':k=='w'?'var(--soft)':'var(--bg)'}" stroke="${k=='n'?'var(--red)':'none'}" stroke-width="2.4"/>${t?`<path d="${t}" fill="none" stroke="var(--on)" stroke-width="1.7" stroke-linejoin="round" transform="translate(0 2)"/>`:'<path d="M9 17h12" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>'}</svg>`};
+const w=D.waffle;
+$('faces').innerHTML=[['a',w[0]],['w',w[1]],['n',w[2]]].map(([k,n])=>face(k).repeat(n)).join('');
+$('key').innerHTML=[['a',w[0],'caught as AFib'],['w',w[1],'called not AFib'],['n',w[2],'no answer']].map(([k,n,t])=>`<div>${face(k)}<b class="big">${n}</b><span>${t}${k=='a'?', out of every 100 readings taken during AFib':''}</span></div>`).join('');
+const x=v=>Math.max(0,(v-.3)/.7*100);
+const line=(r,all)=>`<div class="row${all?' all':''}" tabindex="0" data-i="${r.i}"><div><b>${esc(r.device)}</b><small>${esc(r.study)}</small></div><div class="track"><span class="bar" style="left:${x(r.all)}%;width:${x(r.ans)-x(r.all)}%"></span><span class="dot o" style="left:${x(r.ans)}%"></span><span class="dot f" style="left:${x(r.all)}%"></span><span class="num l" style="left:${x(r.all)}%">${p(r.all)}</span><span class="num r" style="left:${x(r.ans)}%">${p(r.ans)}</span></div></div>`;
+const rows=D.rows.map((r,i)=>({...r,i})).sort((a,b)=>(b.ans-b.all)-(a.ans-a.all));
+const pooled={i:-1,device:'All studies together',study:'pooled, 13 studies',...D.pooled};
+const brands=['All','Apple','Withings','Samsung','Other'];
+let now='All';
+const show=()=>{const s=rows.filter(r=>now=='All'||(now=='Other'?!brands.includes(r.brand):r.brand==now));
+$('chart').innerHTML=line(pooled,1)+s.map(r=>line(r)).join('')+`<div class="row" style="background:none"><div></div><div class="track axis">${[30,40,50,60,70,80,90,100].map(v=>`<span style="left:${x(v/100)}%">${v}%</span>`).join('')}</div></div>`;
+$('filters').innerHTML=brands.map(b=>`<button type="button" id="b-${b}" aria-pressed="${b==now}">${b}</button>`).join('')};
+show();
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b){now=b.textContent;show();$('b-'+now).focus()}};
+const tip=$('tip'),tell=(el,X,Y)=>{const r=el&&(el.dataset.i=='-1'?pooled:D.rows[el.dataset.i]);if(!r){tip.style.opacity=0;return}
+tip.innerHTML=r.af?`<b>${esc(r.device)}, ${esc(r.study)}</b><br>${r.af[0]+r.af[1]+r.af[2]} readings during AFib: ${r.af[0]} caught, ${r.af[1]} called not AFib, ${r.af[2]} no answer`:`<b>All studies together</b><br>${p1(r.all)} (95% interval ${p1(r.allci[0])} to ${p1(r.allci[1])}) with all readings; ${p1(r.ans)} (${p1(r.ansci[0])} to ${p1(r.ansci[1])}) with answered readings only`;
+const b=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(X+14,innerWidth-b.width-8))+'px';tip.style.top=(Y+18+b.height>innerHeight?Y-b.height-12:Y+18)+'px';tip.style.opacity=1};
+$('chart').onpointermove=e=>tell(e.target.closest('[data-i]'),e.clientX,e.clientY);$('chart').onpointerleave=()=>tell();
+$('chart').addEventListener('focusin',e=>{const q=e.target.getBoundingClientRect();tell(e.target.closest('[data-i]'),q.left+20,q.bottom-14)});$('chart').addEventListener('focusout',()=>tell());
+const table=(id,h,b)=>{$(id).innerHTML=`<thead><tr>${h.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody>`};
+table('tab',['Study','Watch','AFib readings','Caught','Called not AFib','No answer','Answered only','All readings','Not-AFib cleared, all readings'],D.rows.map(r=>[esc(r.study),esc(r.device),r.af[0]+r.af[1]+r.af[2],...r.af,p1(r.ans),p1(r.all),p1(r.clear)]));
+table('rev',['Review','Study','Watch','AFib caught, as used','Which kind'],D.reviews.map(r=>[esc(r.review),esc(r.study),esc(r.device),r.sens+'%',esc(r.fits)+(r.note?' ('+esc(r.note)+')':'')]));
+table('src',['Study','Watches','Where','People','Readings with no answer were','Ties to makers'],D.studies.map(s=>[`<a href="https://doi.org/${esc(s.doi)}">${esc(s.study)}</a>`,esc(s.devices),esc(s.where),s.people,esc(s.handling),esc(s.ties)]));
+$('main').textContent=`${(100*D.drop[0]).toFixed(0)} (${(100*D.drop[1]).toFixed(0)} to ${(100*D.drop[2]).toFixed(0)})`;
+const cx=v=>v/.3*100;
+$('reps').innerHTML=D.repeats.map(r=>`<div class="rep"><span${r.main?' style="font-weight:700"':''}>${esc(r.name)}</span><div class="ci"><span class="bar" style="left:${cx(r.lo)}%;width:${cx(r.hi)-cx(r.lo)}%"></span><span class="dot" style="left:${cx(r.est)}%"></span></div><span>${(100*r.est).toFixed(0)} points (${(100*r.lo).toFixed(0)} to ${(100*r.hi).toFixed(0)})</span></div>`).join('')+`<div class="rep"><span></span><div class="ci axis" style="background:none">${[0,5,10,15,20,25,30].map(v=>`<span style="left:${cx(v/100)}%">${v}</span>`).join('')}</div><span></span></div>`;
+const sl=$('slope'),draw=()=>{const W=sl.clientWidth,a=138,b=W-118,y=v=>30+(1-(v-.75)/.25)*205;
+sl.innerHTML=`<text class="h" x="${a}" y="14" text-anchor="end">Answered only</text><text class="h" x="${b}" y="14">All readings</text>`+D.slope.map(r=>{const c=r.brand=='Withings'?'var(--red)':'var(--blue)';return `<path d="M${a} ${y(r.ans)}L${b} ${y(r.all)}" stroke="${c}" stroke-width="${r.brand=='Withings'?4:2}"/><circle cx="${a}" cy="${y(r.ans)}" r="6" fill="${c}"/><circle cx="${b}" cy="${y(r.all)}" r="6" fill="${c}"/><text x="${a-12}" y="${y(r.ans)+5+(r.brand=='Apple'?9:0)}" text-anchor="end">${r.brand} ${p1(r.ans)}</text><text x="${b+12}" y="${y(r.all)+5+(r.brand=='Samsung'?-6:r.brand=='Apple'?8:0)}">${r.brand} ${p(r.all)}</text>`}).join('')};
+const ro=new ResizeObserver(draw);ro.observe(sl);
+}
+</script>
+</body>
+</html>

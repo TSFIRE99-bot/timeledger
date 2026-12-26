@@ -1,0 +1,17 @@
+review,study,device,sens_used,spec_used,sens_answered,spec_answered,sens_all,spec_all,fits,note
+"Shahid 2025, JACC Advances",Mannhart 2023,Apple Watch 6,93,96,93.0,95.7,85.1,75.4,answered only,
+"Shahid 2025, JACC Advances",Pepplinkhuizen 2022,Apple Watch 6,93.5,100,93.5,100.0,66.2,73.4,answered only,
+"Shahid 2025, JACC Advances",Abu-Alrub 2022,Apple Watch 5,90,95,92.6,98.9,87.0,86.0,unclear,"the paper gives 95 and 90 for cardiologists reading the Apple tracings, so these may be those two numbers swapped"
+"Shahid 2025, JACC Advances",Apple 2020,"Apple Watch, ECG 1.0",98.3,99,98.3,99.6,85.2,90.5,answered only,
+"Luo 2025, Ann Med Surg",Mannhart 2023,Apple Watch 6,85,75,93.0,95.7,85.1,75.4,all readings,
+"Luo 2025, Ann Med Surg",Mannhart 2023,Galaxy Watch 3,85,75,95.2,92.6,85.1,74.6,all readings,
+"Luo 2025, Ann Med Surg",Mannhart 2023,ScanWatch,58,75,87.1,93.7,57.4,75.4,all readings,
+"Luo 2025, Ann Med Surg",Mannhart 2023,Fitbit Sense,66,79,88.6,97.9,66.0,78.8,all readings,
+"Luo 2025, Ann Med Surg",Abu-Alrub 2022,Apple Watch 5,87,86,92.6,98.9,87.0,86.0,all readings,
+"Luo 2025, Ann Med Surg",Abu-Alrub 2022,Galaxy Watch Active,88,81,94.6,93.1,88.0,81.0,all readings,
+"Luo 2025, Ann Med Surg",Abu-Alrub 2022,Move ECG,78,80,97.5,96.4,78.0,80.0,all readings,
+"Luo 2025, Ann Med Surg",Briosa e Gala 2025,Apple Watch 6,67.4,74.9,84.8,91.7,69.1,72.6,all readings,"from an earlier meeting abstract of the same study, which says 67.4% is 'if all ECGs were included'"
+"Luo 2025, Ann Med Surg",Fiorina 2024,"Apple Watch 4, ECG 1.0",61,97,60.6,97.4,37.0,78.5,answered only,
+"Luo 2025, Ann Med Surg",Campo 2022,ScanWatch,96.3,100,96.2,91.5,77.0,74.7,answered only,"the paper's own figure 'excluding Other and Noise', which also leaves out other arrhythmias"
+"Luo 2025, Ann Med Surg",Badertscher 2022,ScanWatch,76,99,76.0,98.8,55.9,86.7,answered only,
+"Luo 2025, Ann Med Surg",Bumgarner 2018,KardiaBand,93,84,92.6,84.1,69.2,47.4,answered only,
