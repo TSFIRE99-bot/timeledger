@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check the 13 papers</title>
+<meta name="claude:search" content="A checklist for comparing collected numbers with 13 published smartwatch ECG papers. Each paper has a link, a phrase to search for and a few numbers to mark as matching or different, with room for notes. A button copies the answers. Pink ECG-paper look. Also: data extraction check, source verification checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafa,#1c1215);--paper:light-dark(#ffe9e7,#2c181d);--line:light-dark(#f6c9c6,#4a2830);
+--ink:light-dark(#21130f,#fbeceb);--soft:light-dark(#6a4f4c,#cfaeb0);--blue:light-dark(#1c5fc2,#5b9df0);--red:light-dark(#c4203a,#e8606f);--on:light-dark(#fff,#101b2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Schibsted Grotesk",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.02em}h2{font-size:24px;font-weight:700}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.in{max-width:920px;margin:auto;display:grid;gap:16px}
+header{padding:clamp(28px,4.5vw,56px) max(5vw,16px);background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px}
+ol{margin:0;padding-left:22px;display:grid;gap:6px;max-width:66ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{grid-template-columns:1fr auto;align-items:center}.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+.bar span{font-size:15px}
+section{padding:30px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+button,.btn{font:600 16px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 15px;border:1px solid var(--soft);border-radius:22px;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn,#copy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.how{color:var(--soft)}.how b{color:var(--ink);font-weight:600}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pick{display:flex;gap:6px}.pick button{padding:0 13px;font-size:15px}
+.pick [data-v=matches][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.pick [data-v=different][aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.pick [data-v="not found"][aria-pressed=true]{background:var(--soft);border-color:var(--soft);color:var(--bg)}
+label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+textarea{font:16px/1.4 "Source Sans 3",system-ui,sans-serif;width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+#out{min-height:160px}
+@media(max-width:680px){.item{grid-template-columns:minmax(0,1fr)}.pick button{flex:1;justify-content:center;padding:0 6px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Check the 13 papers</h1>
+<p>Compare each line with the paper. You are checking that the paper really prints these numbers. AF means atrial fibrillation. SR means sinus rhythm, the normal heartbeat.</p>
+<ol><li>Open the paper and search the page for the phrase shown (Ctrl+F or Command+F).</li><li>Mark each line as matching, different, or not found.</li><li>Write what the paper says when something is different or looks odd.</li><li>Copy your answers and paste them into the chat with Claude.</li></ol>
+<p><b>PLANTED numbers on this page are wrong on purpose.</b> Catching them shows that the check was careful. If you can't open a paper, leave it empty.</p>
+</div></header>
+<div class="bar"><div class="in"><div><span id="count" role="status"></span><div class="track"><i id="fill"></i></div></div><button type="button" id="copy">Copy answers</button></div></div>
+<main id="list"></main>
+<section><div class="in"><h2>Your answers</h2><p id="said" role="status">Copy this text and paste it into the chat. You can send it before all papers are done.</p><textarea id="out" readonly aria-label="Your answers as text"></textarea></div></section>
+<script>
+{
+const D=/*DATA*/null,KEY='afib-open-check',$=i=>document.getElementById(i),hot=window.claude?.hot;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={a:{},n:{}},V=[['matches','Matches'],['different','Different'],['not found',"Can't find"]];
+const all=D.flatMap(p=>p.items.map(i=>i[0]));
+const text=()=>['Smartwatch check',...all.filter(c=>S.a[c]).map(c=>c+' '+S.a[c]),...D.filter(p=>(S.n[p.no]||'').trim()).map(p=>'note '+p.no+' '+p.study+': '+S.n[p.no].trim().replace(/\s+/g,' '))].join('\n');
+const sum=()=>{const k=all.filter(c=>S.a[c]).length;$('count').textContent=`${k} of ${all.length} lines checked`;$('fill').style.width=100*k/all.length+'%';$('out').value=text()};
+const save=()=>{sum();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const start=d=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+for(const x of [o,d||{}]){Object.assign(S.a,x.a);Object.assign(S.n,x.n)}
+$('list').innerHTML=D.map(p=>`<section id="p${p.no}"><div class="in"><div class="top"><h2>${p.no}. ${esc(p.study)}</h2><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open paper</a></div>
+<p class="how"><b>Look in:</b> ${esc(p.where)}<br><b>Search for:</b> ${esc(p.find)}</p><div>${p.items.map(([c,t])=>`<div class="item"><span>${esc(t)}</span><div class="pick" role="group" aria-label="${esc(t)}">${V.map(([v,l])=>`<button type="button" id="i${c}-${v[0]}" data-c="${c}" data-v="${v}" aria-pressed="${S.a[c]==v}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+<label for="n${p.no}">Notes, such as what the paper says instead<textarea id="n${p.no}" data-n="${p.no}" rows="1">${esc(S.n[p.no]||'')}</textarea></label></div></section>`).join('');sum()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+hot?.snapshot?.(()=>S);
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const{c,v}=b.dataset;if(S.a[c]==v)delete S.a[c];else S.a[c]=v;
+for(const x of b.parentNode.children)x.setAttribute('aria-pressed',S.a[c]==x.dataset.v);save()});
+$('list').addEventListener('input',e=>{if(e.target.dataset.n){S.n[e.target.dataset.n]=e.target.value;save()}});
+$('copy').onclick=async()=>{const s=$('copy');try{await navigator.clipboard.writeText(text());s.textContent='Copied'}catch{$('out').focus();$('out').select();$('said').textContent='Copying was blocked. The text below is selected, so press Ctrl+C or Command+C.'}setTimeout(()=>s.textContent='Copy answers',1800)};
+}
+</script>
+</body>
+</html>

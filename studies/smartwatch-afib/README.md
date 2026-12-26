@@ -31,7 +31,8 @@ versions of the same study's result.
 | `analysis.R` | the measures (with timeledger) and the pooling |
 | `check.py` | repeats the pooling with separate code |
 | `reviews.py` | which version of each result two earlier reviews used |
-| `checking-sheet.xlsx`, `compare_sheet.py` | the check by hand, still to do |
+| `open_check.py`, `open-check-*` | the check by hand, still to do (change 12 in the plan) |
+| `checking-sheet.xlsx`, `compare_sheet.py` | the blind version of that check, not used |
 | `page/` | the one-page summary |
 
 ## Run it

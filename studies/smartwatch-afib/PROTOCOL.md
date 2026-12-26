@@ -184,3 +184,11 @@ Changes after the main result was known (2026-12-26):
       answered readings would be Apple, Withings, Samsung. With the counts it is
       Withings, Samsung, Apple, and the gaps are within chance (Fisher's exact
       test, p = 0.18 and 0.45). Withings is last when all readings count.
+12. **The author's check is no longer blind.** The plan was for the author to find
+    the numbers without seeing the first set. The author chose a quicker check:
+    comparing 51 lines of printed numbers with the 13 papers. This is weaker,
+    because a shown number is easy to accept. To test for that, three lines are
+    wrong on purpose. The author knows there are three but not which. The number
+    caught will be reported. The author had also been sent the results before the
+    check. Whole-number counts worked out from percentages are checked by code
+    (`reconstruct.py`), not by hand.
