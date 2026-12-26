@@ -125,4 +125,46 @@ labelled preliminary.
 
 ## Changes after this date
 
-None.
+All of these were made on 2026-12-26, after the full texts were read and before
+any pooled result was calculated. The commit that adds them comes before the
+analysis.
+
+1. **One report per group of patients.** Where several reports cover the same
+   people, one is used (listed in `screening.csv`). Not foreseen.
+2. **First reading only.** If a paper tests a person several times in the same
+   way, the first test is used: lying down in HUAMI 2021, the first recording in
+   Pepplinkhuizen 2022, the first attempt in Doggart 2026.
+3. **Wouters 2025 stays in** although it reports only the result after up to
+   three tries, and files "low or high heart rate" under sinus rhythm. It meets
+   the written criteria. Keeping it makes the drop look smaller. A repeat leaves
+   it out.
+4. **People the paper removed are put back.** Masimo W1 2026 removed 20 people
+   because the heart rate was out of range or the watch reported noise. Under
+   this protocol those are inconclusive readings. A repeat uses the table as
+   printed.
+5. **Rounding.** In three rows (ScanWatch and KardiaMobile in Mannhart 2023,
+   Doggart 2026) no whole numbers reproduce every printed percentage, but one set
+   misses a single figure by one unit in its last digit. That set is used and
+   marked. An exact tie such as 62.5% may have been rounded either way.
+   Confidence limits are used only to choose between sets that fit the
+   percentages equally well. Reconstructed rows are left out in the repeat that
+   was already planned.
+6. **Badertscher 2022 is kept**, although it comes from the same hospital as
+   Mannhart 2023. Its dates are not given, so some people could be in both. A
+   repeat leaves it out.
+7. **Two studies were added from reviews:** Kader 2025 and Fiorina 2024. In Kader
+   2025 the watch said "high heart rate" for all 14 people without AF. The paper
+   counted that as correct. Here it is inconclusive, as defined above.
+8. **Flutter.** Two papers count some atrial flutter as AF (Doggart 2026, Fiorina
+   2024). A repeat leaves them out.
+9. **A wider repeat** adds two sources that do not meet the criteria but give
+   counts: Bumgarner 2018 (full text not reached, counts from another paper and
+   the abstract) and Apple's own report of December 2020.
+10. **One question added:** which version of a study's result earlier reviews
+    used. It came up while reading them, so it is exploratory.
+
+What this review can add is smaller than planned. Doggart et al. (Heart Rhythm
+2026, 10.1016/j.hrthm.2025.11.003) had already set out how to report inconclusive
+readings, tested it at one hospital, and recalculated Apple's own data. Apple's
+report of 2020 printed both numbers. What is left is the same recalculation for
+many studies and brands, and the comparison in point 10.

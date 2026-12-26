@@ -1,0 +1,6 @@
+{
+ "source": "Europe PMC",
+ "date": "2026-12-26",
+ "query": "(TITLE_ABS:smartwatch OR TITLE_ABS:smartwatches OR TITLE_ABS:\"smart watch\" OR TITLE_ABS:\"smart watches\" OR TITLE_ABS:\"Apple Watch\" OR TITLE_ABS:\"Galaxy Watch\" OR TITLE_ABS:ScanWatch OR TITLE_ABS:Fitbit OR TITLE_ABS:KardiaBand OR TITLE_ABS:\"Kardia Band\" OR TITLE_ABS:Withings OR TITLE_ABS:Amazfit OR TITLE_ABS:\"smart device\" OR TITLE_ABS:\"smart devices\" OR TITLE_ABS:wearable OR TITLE_ABS:wearables OR TITLE_ABS:wrist-worn) AND (TITLE_ABS:\"atrial fibrillation\" OR TITLE_ABS:\"AFib\") AND (TITLE_ABS:sensitivity OR TITLE_ABS:specificity OR TITLE_ABS:accuracy OR TITLE_ABS:validation OR TITLE_ABS:inconclusive OR TITLE_ABS:unclassified)",
+ "records": 425
+}

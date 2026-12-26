@@ -1,0 +1,188 @@
+{
+ "Mannhart 2023 | Apple Watch 6": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [],
+  "solutions": [
+   [
+    40,
+    3,
+    4,
+    4,
+    89,
+    25
+   ]
+  ],
+  "unique": true
+ },
+ "Mannhart 2023 | Galaxy Watch 3": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 2,
+  "missed_figures": [],
+  "solutions": [
+   [
+    40,
+    2,
+    5,
+    7,
+    88,
+    23
+   ]
+  ],
+  "unique": true
+ },
+ "Mannhart 2023 | ScanWatch": {
+  "kind": "relaxed",
+  "misses": 1,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [
+   "sens_all"
+  ],
+  "solutions": [
+   [
+    27,
+    4,
+    16,
+    6,
+    89,
+    23
+   ]
+  ],
+  "unique": true
+ },
+ "Mannhart 2023 | Fitbit Sense": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [],
+  "solutions": [
+   [
+    31,
+    4,
+    12,
+    2,
+    93,
+    23
+   ]
+  ],
+  "unique": true
+ },
+ "Mannhart 2023 | KardiaMobile": {
+  "kind": "relaxed",
+  "misses": 1,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [
+   "inconclusive"
+  ],
+  "solutions": [
+   [
+    37,
+    2,
+    8,
+    3,
+    81,
+    34
+   ]
+  ],
+  "unique": true
+ },
+ "Badertscher 2022 | ScanWatch": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 6,
+  "missed_figures": [],
+  "solutions": [
+   [
+    19,
+    6,
+    9,
+    3,
+    247,
+    35
+   ]
+  ],
+  "unique": true
+ },
+ "Briosa e Gala 2025 | Apple Watch 6": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [],
+  "solutions": [
+   [
+    134,
+    24,
+    36,
+    19,
+    209,
+    60
+   ]
+  ],
+  "unique": true
+ },
+ "Doggart 2026 | Apple Watch": {
+  "kind": "relaxed",
+  "misses": 1,
+  "needed_limits": false,
+  "fit_percentages": 1,
+  "missed_figures": [
+   "sens_ans"
+  ],
+  "solutions": [
+   [
+    50,
+    2,
+    12,
+    4,
+    188,
+    40
+   ]
+  ],
+  "unique": true
+ },
+ "Fiorina 2024 | Apple Watch 4, ECG 1.0": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 5,
+  "missed_figures": [],
+  "solutions": [
+   [
+    20,
+    13,
+    21,
+    3,
+    113,
+    28
+   ]
+  ],
+  "unique": true
+ },
+ "Fiorina 2024 | Apple Watch 4, ECG 2.0": {
+  "kind": "strict",
+  "misses": 0,
+  "needed_limits": true,
+  "fit_percentages": 7,
+  "missed_figures": [],
+  "solutions": [
+   [
+    50,
+    12,
+    18,
+    4,
+    91,
+    20
+   ]
+  ],
+  "unique": true
+ }
+}

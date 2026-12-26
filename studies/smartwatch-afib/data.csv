@@ -1,0 +1,27 @@
+study,device,brand,use,attempts,readings_per_person,algorithm,af_pos,af_neg,af_none,non_pos,non_neg,non_none,counts,where,checked_by_author
+Abu-Alrub 2022,Apple Watch 5,Apple,main,first,1,not stated,87,7,6,1,86,13,printed,"Results text: automatic diagnosis, by watch",no
+Abu-Alrub 2022,Galaxy Watch Active,Samsung,main,first,1,not stated,88,5,7,6,81,13,printed,"Results text: automatic diagnosis, by watch",no
+Abu-Alrub 2022,Move ECG,Withings,main,first,1,not stated,78,2,20,3,80,17,printed,"Results text: automatic diagnosis, by watch",no
+Badertscher 2022,ScanWatch,Withings,main,first,1,not stated,19,6,9,3,247,35,worked out,"319 people, 34 AF, 44 without answer; 76% (55-91), 99% (97-100)",no
+Briosa e Gala 2025,Apple Watch 6,Apple,main,first,1,1.0,134,24,36,19,209,60,worked out,Tables 2 and 3: 69.1/72.6 and 84.8/91.7,no
+Campo 2022,ScanWatch,Withings,main,first,1,not stated,77,3,20,11,118,29,printed,Table 2: sinus rhythm and other arrhythmia added together,no
+Doggart 2026,"Apple Watch, ECG 2.0",Apple,main,first,1,2.0,50,2,12,4,188,40,worked out,"Table 4, first attempt: 78.1/81.0 and 96.1/97.9",no
+Fiorina 2024,"Apple Watch 4, ECG 1.0",Apple,main,first,1,1.0,20,13,21,3,113,28,worked out,"Text (37/78 and 61/97) and figure 2 (198 readings, 149 answered)",no
+Fiorina 2024,"Apple Watch 4, ECG 2.0",Apple,main,first,1,2.0,50,12,18,4,91,20,worked out,"Text (62/79 and 81/96) and figure 2 (195 readings, 157 answered)",no
+HUAMI 2021,Amazfit band,Amazfit,main,first,1 (lying down),not stated,47,4,2,0,61,0,printed,"Results table, lying down",no
+Kader 2025,Apple Watch 7,Apple,main,first,1,watchOS 8,65,1,20,0,0,14,worked out,"Text: 86 AF, 65 found; all 14 SVT read as high heart rate",no
+Mannhart 2023,Apple Watch 6,Apple,main,first,1,not stated,40,3,4,4,89,25,worked out,"Table 2, 165 people with all five devices",no
+Mannhart 2023,Galaxy Watch 3,Samsung,main,first,1,not stated,40,2,5,7,88,23,worked out,"Table 2, 165 people with all five devices",no
+Mannhart 2023,ScanWatch,Withings,main,first,1,not stated,27,4,16,6,89,23,worked out,"Table 2, 165 people with all five devices",no
+Mannhart 2023,Fitbit Sense,Fitbit,main,first,1,not stated,31,4,12,2,93,23,worked out,"Table 2, 165 people with all five devices",no
+Masimo W1 2026,Masimo W1,Masimo,main,first,1,not stated,148,1,29,0,168,8,worked out,Table 2 plus the people the paper removed for heart rate or noise,no
+Pengel 2023,ScanWatch,Withings,main,first,1,not stated,5,0,1,0,162,8,printed,Table 2,no
+Pepplinkhuizen 2022,Apple Watch 6,Apple,main,first,up to 2,2.0,43,3,19,0,47,17,printed,"Table 2, first recording",no
+Wouters 2025,Apple Watch,Apple,main,best of up to 3,1,not stated,27,0,3,2,89,1,worked out,"Table 2 (27 of 27, 89 of 91) taken from 30 AF and 92 sinus; the text says 4 people got no answer. The paper files low or high heart rate under sinus",no
+Mannhart 2023,KardiaMobile,AliveCor,handheld,first,1,not stated,37,2,8,3,81,34,worked out,"Table 2, 165 people with all five devices",no
+Pengel 2023,KardiaMobile 6L,AliveCor,handheld,first,1,not stated,6,0,0,4,111,54,printed,Table 2,no
+HUAMI 2021,"Amazfit band, standing",Amazfit,other,first,1,not stated,50,2,1,0,61,0,printed,"Results table, standing",no
+HUAMI 2021,"Amazfit band, after stairs",Amazfit,other,first,1,not stated,50,2,1,0,61,0,printed,"Results table, after climbing stairs",no
+Masimo W1 2026,"Masimo W1, printed table",Masimo,other,first,1,not stated,148,1,16,0,168,1,printed,Table 2 as printed,no
+Bumgarner 2018,KardiaBand,AliveCor,wider,first,several,not read,63,5,23,7,37,34,worked out,"Campo 2022, Table 6, and the abstract of the paper",no
+Apple 2020,"Apple Watch, ECG 1.0",Apple,wider,first,1,1.0,236,4,37,1,238,24,printed,Company report; 46 more pairs had no recorded watch result,no

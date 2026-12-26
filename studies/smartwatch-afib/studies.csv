@@ -1,0 +1,16 @@
+study,pmcid,doi,setting,country,people,enrolment,no_answer_handling,ties,flutter
+Abu-Alrub 2022,PMC8854369,10.3389/fcvm.2022.836375,"hospital, ablation patients",France,200,separate AF and sinus groups,both,public grant,left out
+Badertscher 2022,PMC9043399,10.1016/j.hroo.2022.02.004,hospital cardiology,Switzerland,319,consecutive,left out,no grant for the study,not stated
+Briosa e Gala 2025,PMC12287963,10.1016/j.hroo.2025.03.019,"3 hospitals, heart disease",United Kingdom,483,prospective,both,research charity; ring maker lent rings,separate from AF
+Campo 2022,PMC9675016,10.2196/37280,4 hospital sites,France,262,consecutive,both,maker (Withings) paid and employs authors,"other arrhythmia, so not AF"
+Doggart 2026,,10.1016/j.hrthm.2025.11.003,one hospital,Ireland,296,admitted for heart rhythm procedures,both,authors own or work for a rival ECG company (PulseAI),variable-block flutter counted as AF
+Fiorina 2024,PMC11417483,10.1093/ehjdh/ztae047,hospital cardiology,France,393,screened at one hospital,both,a rival ECG company (Cardiologs) paid and employs authors,flutter and atrial tachycardia counted as AF
+HUAMI 2021,PMC8606080,10.1186/s12872-021-02363-1,hospital,China,114,"outpatients, method not stated",both,none declared,not stated
+Kader 2025,PMC11760325,10.1016/j.heliyon.2025.e41682,emergency department,Turkey,100,AF or SVT only,counted,none declared,not stated
+Mannhart 2023,,10.1016/j.jacep.2022.09.011,"hospital, before heart procedures",Switzerland,201,consecutive,both,authors list several device-maker grants,not stated
+Masimo W1 2026,PMC13107062,10.1016/j.hroo.2026.01.006,clinics,United States,356,separate AF and sinus groups,left out,maker (Masimo) employs authors,neither AF nor sinus; left out
+Pengel 2023,,10.1017/S1047951122002244,"clinic, adults born with heart defects",Netherlands,176,consecutive,left out,research grant,"atrial tachycardia/flutter, so not AF"
+Pepplinkhuizen 2022,PMC9795256,10.1016/j.cvdhj.2022.10.004,"hospital, before and after cardioversion",Netherlands,74,AF patients only,both,none declared,excluded before cardioversion
+Wouters 2025,PMC11737281,10.2196/65139,cardiology outpatients,Belgium,122,two ways of enrolling,left out,none declared,only AF or sinus enrolled
+Bumgarner 2018,,10.1016/j.jacc.2018.03.003,"hospital, before cardioversion",United States,100,AF patients only,not read,not read,not read
+Apple 2020,,"Apple company report, December 2020",maker's own trial,United States,588,separate AF and sinus groups,both,maker (Apple),not read

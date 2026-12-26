@@ -1,0 +1,14 @@
+study,who_was_enrolled,watch_result,reference_ecg,flow_and_timing,differs_from_watch_owners,why
+Abu-Alrub 2022,high,low,low,low,high,AF and sinus groups picked separately; flutter and pacemakers excluded
+Badertscher 2022,low,low,low,unclear,some,"consecutive, blinded readers; people without an answer known only from totals"
+Briosa e Gala 2025,unclear,low,unclear,low,some,how people were picked and whether readers were blinded not clear
+Campo 2022,low,low,low,unclear,some,"consecutive, blinded readers; 21 of 283 not analysed; paid for by the maker"
+Doggart 2026,unclear,low,unclear,low,some,people admitted for heart rhythm procedures; readers blinded to the new software only
+Fiorina 2024,unclear,low,low,low,some,one hospital; one reader per tracing; paid for by a rival company
+HUAMI 2021,unclear,low,low,low,some,"46% had AF, so probably picked for it; how is not stated"
+Kader 2025,high,low,unclear,low,high,only people with AF or SVT; blinding not stated
+Mannhart 2023,low,low,low,unclear,some,"consecutive, blinded readers; only the 165 of 201 with all five devices"
+Masimo W1 2026,high,low,unclear,high,high,AF and other groups picked separately; 22 people removed after testing; maker's study
+Pengel 2023,low,low,low,low,high,"consecutive, blinded readers; adults born with heart defects; only 6 with AF"
+Pepplinkhuizen 2022,high,low,low,low,high,only people booked for cardioversion; same people before and after
+Wouters 2025,unclear,high,low,low,some,result after up to 3 tries; low or high heart rate filed under sinus rhythm
