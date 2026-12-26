@@ -7,6 +7,8 @@ import sys
 
 from openpyxl import load_workbook
 
+# name used in sheets made before 2026-12-26, change 11 in PROTOCOL.md
+RENAMED = {"Galaxy Watch Active": "Galaxy Watch Active 3"}
 KEYS = ["af_pos", "af_neg", "af_none", "non_pos", "non_neg", "non_none"]
 
 
@@ -19,7 +21,7 @@ def main(path="checking-sheet.xlsx"):
     for row in load_workbook(path)["Check"].iter_rows(min_row=2, values_only=True):
         if not row[0]:
             continue
-        key = (row[0], row[1])
+        key = (row[0], RENAMED.get(row[1], row[1]))
         n = [int(data[key][k]) for k in KEYS]
         div = lambda a, b: 100 * a / b if b else None
         pct = [div(n[0], n[0] + n[1]), div(n[0], sum(n[:3])),

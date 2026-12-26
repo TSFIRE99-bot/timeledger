@@ -1,6 +1,6 @@
 study,device,brand,use,attempts,readings_per_person,algorithm,af_pos,af_neg,af_none,non_pos,non_neg,non_none,counts,where,checked_by_author
 Abu-Alrub 2022,Apple Watch 5,Apple,main,first,1,not stated,87,7,6,1,86,13,printed,"Results text: automatic diagnosis, by watch",no
-Abu-Alrub 2022,Galaxy Watch Active,Samsung,main,first,1,not stated,88,5,7,6,81,13,printed,"Results text: automatic diagnosis, by watch",no
+Abu-Alrub 2022,Galaxy Watch Active 3,Samsung,main,first,1,not stated,88,5,7,6,81,13,printed,"Results text: automatic diagnosis, by watch",no
 Abu-Alrub 2022,Move ECG,Withings,main,first,1,not stated,78,2,20,3,80,17,printed,"Results text: automatic diagnosis, by watch",no
 Badertscher 2022,ScanWatch,Withings,main,first,1,not stated,19,6,9,3,247,35,worked out,"319 people, 34 AF, 44 without answer; 76% (55-91), 99% (97-100)",no
 Briosa e Gala 2025,Apple Watch 6,Apple,main,first,1,1.0,134,24,36,19,209,60,worked out,Tables 2 and 3: 69.1/72.6 and 84.8/91.7,no

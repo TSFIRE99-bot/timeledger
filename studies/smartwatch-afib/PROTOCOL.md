@@ -168,3 +168,19 @@ What this review can add is smaller than planned. Doggart et al. (Heart Rhythm
 readings, tested it at one hospital, and recalculated Apple's own data. Apple's
 report of 2020 printed both numbers. What is left is the same recalculation for
 many studies and brands, and the comparison in point 10.
+
+Changes after the main result was known (2026-12-26):
+
+11. **Abu-Alrub 2022 read a second time** by the AI assistant, from the
+    publisher's PDF. All 18 counts were the same. This is not the author's check,
+    so `checked_by_author` stays "no". Two things were corrected:
+    * The Samsung watch is now named "Galaxy Watch Active 3", as the paper prints
+      it. The number had been left off. No count or result changes.
+    * The summary page now says that the paper's printed percentages for answered
+      readings do not fit its own counts. For all three watches, the printed
+      sensitivity equals the positive predictive value worked out from the counts,
+      and the printed specificity equals the negative one, and the other way
+      round. The counts are used. With the printed percentages the order for
+      answered readings would be Apple, Withings, Samsung. With the counts it is
+      Withings, Samsung, Apple, and the gaps are within chance (Fisher's exact
+      test, p = 0.18 and 0.45). Withings is last when all readings count.

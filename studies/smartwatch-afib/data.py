@@ -62,7 +62,7 @@ P = "printed"
 ROWS = [
     ("Abu-Alrub 2022", "Apple Watch 5", "Apple", "main", "first", "1", "not stated",
      (87, 7, 6, 1, 86, 13), P, "Results text: automatic diagnosis, by watch"),
-    ("Abu-Alrub 2022", "Galaxy Watch Active", "Samsung", "main", "first", "1", "not stated",
+    ("Abu-Alrub 2022", "Galaxy Watch Active 3", "Samsung", "main", "first", "1", "not stated",
      (88, 5, 7, 6, 81, 13), P, "Results text: automatic diagnosis, by watch"),
     ("Abu-Alrub 2022", "Move ECG", "Withings", "main", "first", "1", "not stated",
      (78, 2, 20, 3, 80, 17), P, "Results text: automatic diagnosis, by watch"),

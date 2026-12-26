@@ -19,7 +19,7 @@ ENTRIES = [
     (LUO, "Mannhart 2023", "ScanWatch", 58, 75),
     (LUO, "Mannhart 2023", "Fitbit Sense", 66, 79),
     (LUO, "Abu-Alrub 2022", "Apple Watch 5", 87, 86),
-    (LUO, "Abu-Alrub 2022", "Galaxy Watch Active", 88, 81),
+    (LUO, "Abu-Alrub 2022", "Galaxy Watch Active 3", 88, 81),
     (LUO, "Abu-Alrub 2022", "Move ECG", 78, 80),
     (LUO, "Briosa e Gala 2025", "Apple Watch 6", 67.4, 74.9),
     (LUO, "Fiorina 2024", "Apple Watch 4, ECG 1.0", 61, 97),
