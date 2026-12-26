@@ -14,6 +14,8 @@ ENTRIES = [
     (SHAHID, "Pepplinkhuizen 2022", "Apple Watch 6", 93.5, 100),
     (SHAHID, "Abu-Alrub 2022", "Apple Watch 5", 90, 95),
     (SHAHID, "Apple 2020", "Apple Watch, ECG 1.0", 98.3, 99),
+    (SHAHID, "Racine 2022", "Apple Watch 5", 97, 88),
+    (SHAHID, "Scholten 2022", "Apple Watch 5", 93, 96),
     (LUO, "Mannhart 2023", "Apple Watch 6", 85, 75),
     (LUO, "Mannhart 2023", "Galaxy Watch 3", 85, 75),
     (LUO, "Mannhart 2023", "ScanWatch", 58, 75),
@@ -26,11 +28,19 @@ ENTRIES = [
     (LUO, "Campo 2022", "ScanWatch", 96.3, 100),
     (LUO, "Badertscher 2022", "ScanWatch", 76, 99),
     (LUO, "Bumgarner 2018", "KardiaBand", 93, 84),
+    (LUO, "Racine 2022", "Apple Watch 5", 69, 81),
+    (LUO, "Rajakariar 2020", "KardiaBand", 94.4, 81.9),
 ]
 # Pairs that fit neither calculation within 1 point, looked up in the source.
 LOOKED_UP = {
     (SHAHID, "Abu-Alrub 2022"): ("unclear", "the paper gives 95 and 90 for cardiologists reading "
         "the Apple tracings, so these may be those two numbers swapped"),
+    (SHAHID, "Racine 2022"): ("unclear", "the paper gives 88 and 98 for the watch, and 97 and 89 for "
+        "a doctor reading its tracings"),
+    (SHAHID, "Scholten 2022"): ("unclear", "the paper gives 94.4 and 98.2 for the watch. 93.2 and 95.9 "
+        "are for cardiologists reading only the tracings the watch could not interpret"),
+    (LUO, "Rajakariar 2020"): ("all readings", "the paper's figure with unclassified readings counted "
+        "as wrong. It leaves out nine more people whose tracing could not be analysed"),
     (LUO, "Briosa e Gala 2025"): ("all readings", "from an earlier meeting abstract of the same "
         "study, which says 67.4% is 'if all ECGs were included'"),
     (LUO, "Campo 2022"): ("answered only", "the paper's own figure 'excluding Other and Noise', "

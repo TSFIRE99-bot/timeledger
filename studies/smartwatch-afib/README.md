@@ -4,14 +4,18 @@
 data collection. The author has not yet checked the numbers against the papers.
 
 A smartwatch ECG sometimes gives no answer. Many papers leave those readings out.
-This study works out 13 published studies (19 watches) both ways.
+This study works out 18 published studies (24 watches) both ways.
 
 | | Estimate | 95% interval |
 |---|---|---|
-| AFib readings caught, answered readings only | 94.2% | 89.5 to 97.0 |
-| AFib readings caught, all readings | 75.8% | 68.8 to 80.9 |
-| Drop | 18.4 points | 13.7 to 23.1 |
-| Drop, using only counts the papers printed (5 studies) | 13.0 points | 8.5 to 23.6 |
+| AFib readings caught, answered readings only | 94.1% | 90.9 to 96.4 |
+| AFib readings caught, all readings | 77.2% | 71.4 to 81.4 |
+| Drop | 16.9 points | 13.2 to 21.1 |
+| Drop, using only counts the papers printed (8 studies) | 14.8 points | 9.9 to 20.9 |
+| Drop, using only the first 13 studies | 18.4 points | 13.7 to 23.1 |
+
+Five studies were added after the result for the first 13 was known (change 13 in
+the plan).
 
 An unanswered reading is not a wrong answer, and a person can try again.
 
@@ -31,7 +35,7 @@ versions of the same study's result.
 | `analysis.R` | the measures (with timeledger) and the pooling |
 | `check.py` | repeats the pooling with separate code |
 | `reviews.py` | which version of each result two earlier reviews used |
-| `open_check.py`, `open-check-*` | the check by hand, still to do (change 12 in the plan) |
+| `open_check.py`, `open-check-*` | the check by hand, still to do (changes 12 and 13 in the plan) |
 | `checking-sheet.xlsx`, `compare_sheet.py` | the blind version of that check, not used |
 | `page/` | the one-page summary |
 
@@ -43,4 +47,4 @@ Rscript analysis.R tables && Rscript analysis.R main && Rscript analysis.R repea
 python3 check.py && python3 reviews.py && (cd page && python3 build.py)
 ```
 
-The two pooling steps take about 2 and 6 minutes on four cores.
+The two pooling steps take several minutes each on four cores.

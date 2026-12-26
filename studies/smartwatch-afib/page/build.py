@@ -31,26 +31,28 @@ caught, ans_af = f(main["af_caught"], "estimate"), f(main["answered_af"], "estim
 waffle = [round(100 * caught), 0, round(100 * (1 - ans_af))]
 waffle[1] = 100 - waffle[0] - waffle[2]
 NAMES = {
-    "only printed counts": "Only counts the papers printed (5 studies)",
-    "without several readings per person": "Without the study with several readings per person",
+    "only printed counts": "Only counts the papers printed",
+    "only the first 13 studies": "Without the five studies added later",
+    "without several readings per person": "Without studies with several readings per person",
+    "without studies that allowed more tries": "Without studies that allowed two or three tries",
     "without BASEL (Mannhart 2023)": "Without the Swiss study of four watches",
     "without Badertscher 2022": "Without a study from the same Swiss hospital",
-    "without Wouters 2025 (up to 3 tries)": "Without the study that allowed three tries",
+    "without Racine 2022": "Without the largest study",
     "Masimo W1 as printed": "Masimo counts exactly as printed",
     "without studies that count flutter as AF": "Without studies that count flutter as AFib",
-    "with Bumgarner 2018 and Apple 2020": "With two extra sources (15 studies)",
-    "Apple Watch only": "Apple Watch only (8 studies)",
-    "Withings only": "Withings only (5 studies)"}
+    "with Apple 2020 and Scholten's Apple Watch": "With Apple's own report and one inexact result",
+    "Apple Watch only": "Apple Watch only",
+    "Withings only": "Withings only"}
 HOW = {"both": "reported both ways", "left out": "left out", "counted": "counted"}
 used = [s for s in studies.values() if s["study"] in {r["study"] for r in rows}]
 D = {
     "waffle": waffle, "rows": rows,
     "pooled": {"ans": f(main["sens_answered"], "estimate"), "ansci": ci(main["sens_answered"]),
                "all": caught, "allci": ci(main["af_caught"])},
-    "drop": [f(main["drop"], "estimate"), *ci(main["drop"])],
-    "repeats": [{"name": "Main result (13 studies)", "est": f(main["drop"], "estimate"),
+    "n": len(used), "drop": [f(main["drop"], "estimate"), *ci(main["drop"])],
+    "repeats": [{"name": f"Main result ({main['drop']['studies']} studies)", "est": f(main["drop"], "estimate"),
                  "lo": ci(main["drop"])[0], "hi": ci(main["drop"])[1], "main": 1}]
-    + [{"name": NAMES[r["set"]], "est": f(r, "estimate"), "lo": f(r, "low"), "hi": f(r, "high")}
+    + [{"name": f"{NAMES[r['set']]} ({r['studies']} studies)", "est": f(r, "estimate"), "lo": f(r, "low"), "hi": f(r, "high")}
        for r in rep],
     "slope": [{"brand": dict(((r["study"], r["device"]), r["brand"]) for r in data)
                [o["study"], o["device"]], "ans": f(o, "sens_answered"), "all": f(o, "af_caught")}
@@ -70,7 +72,7 @@ how = Counter(s["no_answer_handling"] for s in used)
 luo = Counter(r["fits"] for r in reviews if r["review"].startswith("Luo"))
 screened = Counter(r["decision"] for r in read("screening.csv"))
 searched = sum(r["found_by"] == "search" for r in read("screening.csv"))
-words = {3: "three", 8: "Eight", 11: "Eleven", 13: "13"}
+words = {4: "four", 5: "Five", 7: "seven", 11: "Eleven"}
 sl = {s["brand"]: s for s in D["slope"]}
 printed = next(r for r in D["repeats"] if r["name"].startswith("Only counts"))
 FACTS = [
@@ -78,7 +80,7 @@ FACTS = [
     f"{waffle[0]} were caught, {waffle[1]} were called not AFib and {waffle[2]} got no answer",
     f"took {sum(tot):,} readings during AFib and failed to catch it in {tot[1] + tot[2]}",
     f"In {tot[2]} of those", f"In {tot[1]} it said the rhythm was not AFib",
-    f"results of {len(used)} published studies", f"across {len(used)} studies and six brands",
+    f"results of {len(used)} published studies", f"across {len(used)} studies and {words[len({r['brand'] for r in rows})]} brands",
     f"{words[how['both']]} of the {len(used)} papers here also printed both",
     f'<span class="big">{luo["all readings"]}</span>', f'<span class="big">{luo["answered only"]}</span>',
     f"For {sum(r['counts'] != 'printed' for r in data)} of the {len(rows)} watches",
@@ -90,7 +92,8 @@ FACTS = [
     f"Withings {100 * sl['Withings']['all']:.0f}%",
     f"the drop is {100 * printed['est']:.0f} points instead of {100 * D['drop'][0]:.0f}",
 ]
-assert len({r["brand"] for r in rows}) == 6 and all(r["af"][2] > 0 for r in rows)
+assert max(int(s["people"]) for s in used) == int(studies["Racine 2022"]["people"])
+assert all(r["af"][2] > 0 for r in rows)
 assert 0.70 < tot[2] / (tot[1] + tot[2]) < 0.77                      # "about three in four"
 for s in FACTS:
     assert s in text, "not in the text: " + s

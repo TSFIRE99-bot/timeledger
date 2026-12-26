@@ -1,5 +1,6 @@
 {
  "3d": "Unclassified excluded: 368 ECGs, sensitivity 84.8, specificity 91.7",
  "4c": "Watch said other: 3 normal, 9 AF, 23 other",
- "10c": "Left out: 12 for heart rate, 6 for noise, 2 for another rhythm"
+ "10c": "Left out: 12 for heart rate, 6 for noise, 2 for another rhythm",
+ "16b": "187 patients in AF: 129 correct, 11 called SR, 47 not classified"
 }

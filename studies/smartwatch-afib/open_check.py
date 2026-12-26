@@ -87,6 +87,31 @@ PAPERS = [
          "122 people: 92 in sinus rhythm, 30 in AF",
          "Apple Watch: 89 of 91 with sinus rhythm correct, 27 of 27 with AF correct",
          "4 people got no good Apple Watch reading after three attempts"]),
+    ("14", "Bumgarner 2018", "https://www.sciencedirect.com/science/article/pii/S0735109718334867/pdf",
+     "Table 2. The row totals 42 and 70 are swapped in the paper, so ignore them", "KB Algorithm Reading Compared", [
+         "AF or flutter on the 12-lead ECG: 63 AF, 5 SR, 23 unclassified",
+         "SR on the 12-lead ECG: 7 AF, 37 SR, 34 unclassified"]),
+    ("15", "Chen 2020", "https://www.heartrhythmjournal.com/article/S1547527120300898/pdf",
+     "Table 1, the lower half ('Wristband ECG'), not PPG", "Unable to judge", [
+         "AF on the 12-lead ECG: 6 not AF, 131 AF, 13 unable to judge",
+         "Not AF on the 12-lead ECG: 249 not AF, 0 AF, 2 unable to judge"]),
+    ("16", "Racine 2022", "https://onlinecjc.ca/article/S0828282X22007565/pdf",
+     "Second page, 'Automatic diagnosis by the smartwatch'", "Of the 539 patients", [
+         "539 patients in SR: 437 correct, 7 called AF, 95 not classified",
+         "187 patients in AF: 129 correct, 17 called SR, 41 not classified",
+         "Unclassified left out: sensitivity 88%, specificity 98%",
+         "Unclassified counted as wrong: sensitivity 69%, specificity 81%"]),
+    ("17", "Rajakariar 2020", "https://heart.bmj.com/content/heartjnl/106/9/665.full.pdf",
+     "Table 1 for the group sizes, the first two rows of Table 2, and the text above Figure 2", "Consecutive unclassified", [
+         "162 people in sinus rhythm, 38 in AF",
+         "Unclassified excluded: sensitivity 94.4, specificity 90.7, PPV 72.3, NPV 98.4",
+         "Unclassified marked as incorrect: sensitivity 94.4, specificity 81.9, PPV 54.8, NPV 98.4",
+         "After a second try, 4.5% still had no analysis"]),
+    ("18", "Scholten 2022", "https://pure.amsterdamumc.nl/en/publications/73787bbd-5417-4f19-bb84-dd9e4b59137c",
+     "Table I (row 'Withings lead I', columns 'Device algorithms') and Table II, part A", "Number of ECGs", [
+         "Table I, Withings: sensitivity 97.5%, specificity 94.9%",
+         "Under Table I: 316 ECGs for Withings",
+         "Table II, part A (Withings): 374 SR, 367 AF, 82 AFL"]),
 ]
 
 
