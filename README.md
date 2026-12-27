@@ -30,6 +30,3 @@ This project is separate from the author's earlier `ecgrobust` study of
 classifier robustness to noise: it shares no code, models or analysis with it,
 and addresses evaluation accounting for continuous monitors rather than
 classifier accuracy.
-
-Generative AI (Claude, Anthropic) was used to write code and draft text; see
-the disclosure in the article.

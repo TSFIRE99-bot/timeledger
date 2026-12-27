@@ -591,10 +591,3 @@ eligible episodes. The package, the analysis code and every saved result
 behind the numbers in this article are available at
 <https://github.com/TSFIRE99-bot/timeledger> and archived on Zenodo
 (doi:10.5281/zenodo.24489065).
-
-# Acknowledgements and use of generative AI
-
-The author used Claude (Anthropic), a large language model, to help write the
-package code, tests, analysis scripts and a draft of this manuscript. The author
-reviewed, ran and edited all code and text and takes responsibility for the
-content.
